@@ -1,8 +1,9 @@
+import os
 import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-HOST = "127.0.0.1"
-PORT = 8050
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", "8050"))
 
 PROFILES = {
     "GENERAL": "Отговаряй ясно, практично и директно.",
