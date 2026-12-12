@@ -1,53 +1,10 @@
-# ARTEX SECURITY
+# MARAUDER-BOOMKILLSHOT-AI
 
-Autonomous Defensive AI Security Core.
+Command deck and Python web service (MARAUDER I/O) for profiles (GENERAL, DV_LAWS, 3D_CODE), local execution on port 1478, and cloud deployment on Render.
 
-## Architecture
+## Quick Start (Local)
+Run: python3 server_8050.py
+Open: http://127.0.0.1:1478
 
-- 20 specialized AI agents
-- Automatic model selection
-- Sequential Ollama execution
-- Automatic fallback
-- Shared engineering memory
-- Response verifier
-- Local REST API
-- Allowlisted security tools
-- Offline-first architecture
-
-## Requirements
-
-- Node.js 18+
-- Ollama
-- Installed local models
-
-## Start
-
-npm start
-
-## API
-
-GET /health
-GET /api/status
-GET /api/tools
-GET /api/memory
-
-POST /api/chat
-POST /api/tool
-
-## Chat example
-
-{
-  "message": "Analyze my API security"
-}
-
-## Security tools
-
-- git-status
-- clamscan
-- trivy-fs
-- semgrep
-- yara
-- npm-audit
-
-Tools are restricted to the configured workspace.
-No arbitrary shell execution is exposed through the API.
+## Deployment (Render)
+Configured via render.yaml (0.0.0.0 binding with dynamic PORT environment variable and POST /api/llm/run endpoint).
