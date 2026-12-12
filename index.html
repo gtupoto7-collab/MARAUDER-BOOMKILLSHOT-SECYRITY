@@ -3,253 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARAUDER I/O</title>
+  <title>MARAUDER I/O // Command Deck</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #090b0e;
-      color: #e6edf3;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      height: 100vh;
+    :root {
+      --bg: #070a10;
+      --panel: #0d131f;
+      --panel-2: #111929;
+      --border: #1e2b42;
+      --border-glow: #2a436b;
+      --text: #e6edf7;
+      --muted: #8899b5;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.06), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+    }
+
+    .app {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 18px 32px;
       display: flex;
       flex-direction: column;
-      padding: 16px;
-      gap: 10px;
+      gap: 14px;
     }
-    header, .llm-options {
+
+    .topbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: #8b949e;
-      background: #0d1117;
-      border: 1px solid #21262d;
-      border-radius: 8px;
-      padding: 8px 12px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, rgba(17, 25, 41, 0.96), rgba(11, 16, 27, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-    .llm-options label {
+
+    .brand {
       display: flex;
       align-items: center;
+      gap: 12px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 12px var(--accent-2);
+    }
+
+    .brand-title {
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 15px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pill.accent {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+
+    .controls-card {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .controls-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
       gap: 6px;
     }
-    select, input[type="number"] {
-      background: #161b22;
-      color: #e6edf3;
-      border: 1px solid #30363d;
-      border-radius: 5px;
-      padding: 4px 8px;
-      font-family: inherit;
-      font-size: 12px;
+
+    .field label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
     }
-    #output {
-      flex: 1;
-      background: #000000;
-      border: 1px solid #21262d;
-      border-radius: 8px;
-      padding: 14px;
-      overflow-y: auto;
-      white-space: pre-wrap;
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: var(--mono);
       font-size: 13px;
-      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    #media-preview {
-      display: none;
-      gap: 10px;
+
+    select:focus, input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .terminal-wrap {
+      background: #05080f;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .terminal-bar {
+      display: flex;
       align-items: center;
-      background: #11161d;
-      border: 1px solid #21262d;
-      border-radius: 8px;
-      padding: 8px 12px;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
       font-size: 12px;
+      color: var(--muted);
     }
-    video {
-      max-height: 110px;
-      border-radius: 4px;
-      background: #000;
+
+    #output {
+      min-height: 290px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding: 18px;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #dbeafe;
     }
-    .controls {
+
+    .composer {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
-    .buttons {
+
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
+
     button {
-      background: #161b22;
-      color: #e6edf3;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-family: inherit;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: var(--mono);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    button:hover { border-color: #58a6ff; }
-    button.active {
-      background: #1f6feb;
-      border-color: #58a6ff;
+
+    button:hover {
+      border-color: var(--border-glow);
+      background: #172338;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
       color: #ffffff;
     }
-    input[type="text"] {
-      width: 100%;
-      background: #0d1117;
-      color: #e6edf3;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 13px;
+
+    button.primary:hover {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
     }
-    input[type="text"]:focus {
-      outline: none;
-      border-color: #58a6ff;
+
+    button.active-mode {
+      border-color: var(--accent-2);
+      color: #86efac;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.15);
+    }
+
+    .attached-info {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header>
-    <strong>MARAUDER I/O</strong>
-    <span id="status-mode">PROFILE: GENERAL | 3D: OFF</span>
-  </header>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <div class="brand-title">MARAUDER I/O</div>
+          <div class="brand-sub">Command &amp; Backend Console</div>
+        </div>
+      </div>
 
-  <div class="llm-options">
-    <label>
-      MODEL:
-      <select id="llm-model">
-        <option value="default">default (backend)</option>
-        <option value="fast">fast</option>
-        <option value="reasoning">reasoning</option>
-      </select>
-    </label>
-    <label>
-      PROFILE:
-      <select id="llm-profile">
-        <option value="GENERAL">GENERAL</option>
-        <option value="DV_LAWS">DV_LAWS (Закони / ДВ)</option>
-        <option value="3D_CODE">3D_CODE</option>
-      </select>
-    </label>
-    <label>
-      TEMP:
-      <input id="llm-temp" type="number" min="0" max="1" step="0.1" value="0.3" style="width: 68px;" />
-    </label>
-  </div>
+      <div class="status-pills">
+        <span id="profileBadge" class="pill accent">PROFILE: GENERAL</span>
+        <span id="mode3dBadge" class="pill">3D: OFF</span>
+      </div>
+    </header>
 
-  <pre id="output">[READY] Бутоните управляват директно LLM опциите и входовете.</pre>
+    <section class="controls-card">
+      <div class="field">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="default (backend)" selected>default (backend)</option>
+          <option value="marauder-core">marauder-core</option>
+          <option value="artex-audit">artex-audit</option>
+        </select>
+      </div>
 
-  <div id="media-preview">
-    <video id="cam-video" autoplay playsinline muted></video>
-    <span id="media-info"></span>
-  </div>
+      <div class="field">
+        <label for="profileSelect">Profile</label>
+        <select id="profileSelect">
+          <option value="GENERAL" selected>GENERAL</option>
+          <option value="DV_LAWS">DV_LAWS</option>
+          <option value="3D_CODE">3D_CODE</option>
+        </select>
+      </div>
 
-  <div class="controls">
-    <div class="buttons">
-      <button id="btn-run" type="button">RUN</button>
-      <button id="btn-file" type="button">FILE</button>
-      <button id="btn-cam" type="button">CAM</button>
-      <button id="btn-mic" type="button">MIC</button>
-      <button id="btn-3d" type="button">3D MOD</button>
-    </div>
+      <div class="field">
+        <label for="tempInput">Temp</label>
+        <input id="tempInput" type="number" step="0.1" min="0" max="2" value="0.3" />
+      </div>
+    </section>
 
-    <input id="file-input" type="file" hidden />
-    <input id="prompt-input" type="text" placeholder="Въведи команда или въпрос (напр. провери нови закони в ДВ)..." />
+    <section class="terminal-wrap">
+      <div class="terminal-bar">
+        <span>OUTPUT STREAM</span>
+        <span id="endpointStatus">ENDPOINT: /api/llm/run</span>
+      </div>
+      <pre id="output">[READY] Бутоните управляват директно LLM опциите и входовете.</pre>
+    </section>
+
+    <section class="composer">
+      <div class="toolbar">
+        <button id="runBtn" class="primary" type="button">RUN</button>
+        <button id="fileBtn" type="button">FILE</button>
+        <button id="camBtn" type="button">CAM</button>
+        <button id="micBtn" type="button">MIC</button>
+        <button id="threeDBtn" type="button">3D MOD</button>
+        <input id="fileInput" type="file" hidden />
+        <span id="attachStatus" class="attached-info">file: none | cam: no</span>
+      </div>
+
+      <input
+        id="promptInput"
+        type="text"
+        placeholder="Въведи команда или въпрос (напр. провери нови закони в ДВ)..."
+      />
+    </section>
   </div>
 
   <script>
-    const state = {
-      threeDMod: false,
-      camStream: null,
-      micActive: false,
-      recognition: null,
-      selectedFile: null,
-      fileBase64: null,
-    };
+    const outputEl = document.getElementById("output");
+    const modelEl = document.getElementById("modelSelect");
+    const profileEl = document.getElementById("profileSelect");
+    const tempEl = document.getElementById("tempInput");
+    const promptEl = document.getElementById("promptInput");
+    const runBtn = document.getElementById("runBtn");
+    const fileBtn = document.getElementById("fileBtn");
+    const fileInput = document.getElementById("fileInput");
+    const camBtn = document.getElementById("camBtn");
+    const micBtn = document.getElementById("micBtn");
+    const threeDBtn = document.getElementById("threeDBtn");
+    const profileBadge = document.getElementById("profileBadge");
+    const mode3dBadge = document.getElementById("mode3dBadge");
+    const attachStatus = document.getElementById("attachStatus");
 
-    const el = {
-      output: document.getElementById("output"),
-      prompt: document.getElementById("prompt-input"),
-      fileInput: document.getElementById("file-input"),
-      llmModel: document.getElementById("llm-model"),
-      llmProfile: document.getElementById("llm-profile"),
-      llmTemp: document.getElementById("llm-temp"),
-      btnRun: document.getElementById("btn-run"),
-      btnFile: document.getElementById("btn-file"),
-      btnCam: document.getElementById("btn-cam"),
-      btnMic: document.getElementById("btn-mic"),
-      btn3d: document.getElementById("btn-3d"),
-      statusMode: document.getElementById("status-mode"),
-      mediaPreview: document.getElementById("media-preview"),
-      camVideo: document.getElementById("cam-video"),
-      mediaInfo: document.getElementById("media-info"),
-    };
+    let selectedFileName = null;
+    let hasCam = false;
+    let threeD = false;
 
-    function log(line) {
-      const time = new Date().toLocaleTimeString("bg-BG");
-      el.output.textContent += `\n[${time}] ${line}`;
-      el.output.scrollTop = el.output.scrollHeight;
+    function appendLog(text) {
+      outputEl.textContent += (outputEl.textContent ? "\n\n" : "") + text;
+      outputEl.scrollTop = outputEl.scrollHeight;
     }
 
-    function updateUI() {
-      const camOn = Boolean(state.camStream);
-      el.statusMode.textContent = `PROFILE: ${el.llmProfile.value} | 3D: ${state.threeDMod ? "ON" : "OFF"} | CAM: ${camOn ? "ON" : "OFF"}`;
-      el.mediaPreview.style.display = camOn || state.selectedFile || state.micActive ? "flex" : "none";
-      el.camVideo.style.display = camOn ? "block" : "none";
-
-      const parts = [];
-      if (state.selectedFile) parts.push(`FILE: ${state.selectedFile.name}`);
-      if (state.micActive) parts.push("MIC: слуша...");
-      el.mediaInfo.textContent = parts.join(" | ");
+    function syncBadges() {
+      const prof = profileEl.value;
+      profileBadge.textContent = `PROFILE: ${prof}`;
+      mode3dBadge.textContent = `3D: ${threeD ? "ON" : "OFF"}`;
+      threeDBtn.classList.toggle("active-mode", threeD);
+      camBtn.classList.toggle("active-mode", hasCam);
+      attachStatus.textContent = `file: ${selectedFileName || "none"} | cam: ${hasCam ? "yes" : "no"}`;
     }
 
-    function captureCamFrame() {
-      if (!state.camStream || !el.camVideo.videoWidth) return null;
-      const canvas = document.createElement("canvas");
-      canvas.width = el.camVideo.videoWidth;
-      canvas.height = el.camVideo.videoHeight;
-      canvas.getContext("2d").drawImage(el.camVideo, 0, 0);
-      return canvas.toDataURL("image/jpeg", 0.8);
-    }
+    profileEl.addEventListener("change", () => {
+      if (profileEl.value === "3D_CODE") threeD = true;
+      syncBadges();
+    });
 
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
+    threeDBtn.addEventListener("click", () => {
+      threeD = !threeD;
+      if (threeD && profileEl.value === "GENERAL") {
+        profileEl.value = "3D_CODE";
+      }
+      syncBadges();
+    });
 
-    async function runCommand() {
-      const text = el.prompt.value.trim();
-      const camFrame = captureCamFrame();
+    fileBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      selectedFileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : null;
+      syncBadges();
+    });
 
-      if (!text && !state.selectedFile && !camFrame) {
-        log("[WARN] Няма въведен текст, файл или кадър от камера.");
+    camBtn.addEventListener("click", () => {
+      hasCam = !hasCam;
+      syncBadges();
+    });
+
+    micBtn.addEventListener("click", () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        appendLog("[MIC] Браузърът не поддържа Web Speech API — напиши командата директно.");
         return;
       }
+      const rec = new SpeechRec();
+      rec.lang = "bg-BG";
+      rec.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        promptEl.value = transcript;
+        appendLog(`[MIC] Разпознато: ${transcript}`);
+      };
+      rec.onerror = () => appendLog("[MIC] Грешка при запис от микрофона.");
+      rec.start();
+    });
 
+    async function runCommand() {
+      const prompt = promptEl.value.trim();
       const payload = {
-        prompt: text,
-        llmOptions: {
-          model: el.llmModel.value,
-          profile: el.llmProfile.value,
-          temperature: Number(el.llmTemp.value) || 0.3,
-          threeDMod: state.threeDMod,
-        },
-        file: state.selectedFile
-          ? { name: state.selectedFile.name, type: state.selectedFile.type, dataUrl: state.fileBase64 }
-          : null,
-        cameraFrame: camFrame,
+        model: modelEl.value,
+        profile: profileEl.value,
+        temperature: parseFloat(tempEl.value || "0.3"),
+        prompt,
+        file_name: selectedFileName,
+        has_cam: hasCam,
+        three_d: threeD,
       };
 
-      log(`> RUN [${payload.llmOptions.profile} | temp=${payload.llmOptions.temperature} | 3D=${payload.llmOptions.threeDMod}]: ${text || "(медия/файл)"}`);
-      el.btnRun.disabled = true;
+      appendLog(`> ${prompt || "(празен prompt)"}`);
+      runBtn.disabled = true;
 
       try {
         const res = await fetch("/api/llm/run", {
@@ -257,108 +415,21 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        log(data.reply ?? JSON.stringify(data, null, 2));
-        el.prompt.value = "";
+        appendLog(data.reply || JSON.stringify(data, null, 2));
       } catch (err) {
-        log(`[ERR] ${err.message}`);
+        appendLog(`[ERROR] ${err.message || err}`);
       } finally {
-        el.btnRun.disabled = false;
+        runBtn.disabled = false;
       }
     }
 
-    el.btnFile.addEventListener("click", () => el.fileInput.click());
-    el.fileInput.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      state.selectedFile = file;
-      state.fileBase64 = await fileToBase64(file);
-      log(`[FILE] Зареден: ${file.name}`);
-      updateUI();
-    });
-
-    el.btnCam.addEventListener("click", async () => {
-      if (state.camStream) {
-        state.camStream.getTracks().forEach((t) => t.stop());
-        state.camStream = null;
-        el.camVideo.srcObject = null;
-        el.btnCam.classList.remove("active");
-        log("[CAM] Изключена.");
-        updateUI();
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        state.camStream = stream;
-        el.camVideo.srcObject = stream;
-        el.btnCam.classList.add("active");
-        log("[CAM] Включена.");
-        updateUI();
-      } catch (err) {
-        log(`[ERR] CAM: ${err.message}`);
-      }
-    });
-
-    el.btnMic.addEventListener("click", () => {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (state.micActive) {
-        state.micActive = false;
-        el.btnMic.classList.remove("active");
-        if (state.recognition) state.recognition.stop();
-        log("[MIC] Изключен.");
-        updateUI();
-        return;
-      }
-      if (!SpeechRecognition) {
-        log("[WARN] Браузърът не поддържа Web Speech API.");
-        return;
-      }
-      const rec = new SpeechRecognition();
-      rec.lang = "bg-BG";
-      rec.onstart = () => {
-        state.micActive = true;
-        el.btnMic.classList.add("active");
-        log("[MIC] Слушам...");
-        updateUI();
-      };
-      rec.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        el.prompt.value = (el.prompt.value + " " + transcript).trim();
-        log(`[MIC] Текст: "${transcript}"`);
-      };
-      rec.onerror = (event) => log(`[ERR] MIC: ${event.error}`);
-      rec.onend = () => {
-        state.micActive = false;
-        el.btnMic.classList.remove("active");
-        updateUI();
-      };
-      state.recognition = rec;
-      rec.start();
-    });
-
-    el.btn3d.addEventListener("click", () => {
-      state.threeDMod = !state.threeDMod;
-      el.btn3d.classList.toggle("active", state.threeDMod);
-      if (state.threeDMod) {
-        el.llmProfile.value = "3D_CODE";
-      } else if (el.llmProfile.value === "3D_CODE") {
-        el.llmProfile.value = "GENERAL";
-      }
-      log(`[3D MOD] ${state.threeDMod ? "ON (профил 3D_CODE)" : "OFF"}`);
-      updateUI();
-    });
-
-    el.llmProfile.addEventListener("change", () => {
-      state.threeDMod = el.llmProfile.value === "3D_CODE";
-      el.btn3d.classList.toggle("active", state.threeDMod);
-      updateUI();
-    });
-
-    el.btnRun.addEventListener("click", runCommand);
-    el.prompt.addEventListener("keydown", (e) => {
+    runBtn.addEventListener("click", runCommand);
+    promptEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter") runCommand();
     });
+
+    syncBadges();
   </script>
 </body>
 </html>
