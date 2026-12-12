@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: marauder-boomkillshot-security
+    runtime: python
+    buildCommand: pip install --upgrade pip && ([ -f requirements.txt ] && pip install -r requirements.txt || true)
+    startCommand: python3 server_8050.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: OLLAMA_HOST
+        value: http://127.0.0.1:11434
