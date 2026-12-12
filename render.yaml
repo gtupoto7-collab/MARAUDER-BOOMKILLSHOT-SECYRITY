@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: marauder-boomkillshot-security
+    name: marauder-boomkillshot-secyrity
     runtime: python
     buildCommand: pip install --upgrade pip && ([ -f requirements.txt ] && pip install -r requirements.txt || true)
     startCommand: python3 server_8050.py
