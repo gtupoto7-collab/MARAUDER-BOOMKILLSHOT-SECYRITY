@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+
+import json
+import os
+import sys
+import urllib.request
+from datetime import datetime, timezone
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+BRAIN_MODEL = os.environ.get("MARAUDER_BRAIN", "marauder-error:latest")
+NUM_CTX = int(os.environ.get("OLLAMA_NUM_CTX", "2048"))
+KEEP_ALIVE = os.environ.get("OLLAMA_KEEP_ALIVE", "2m")
+MAX_HISTORY_TURNS = int(os.environ.get("MARAUDER_MAX_TURNS", "8"))
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MEMORY_DIR = os.path.join(BASE_DIR, "memory")
+SESSIONS_DIR = os.path.join(MEMORY_DIR, "sessions")
+FACTS_FILE = os.path.join(MEMORY_DIR, "facts.json")
+
+SPECIALISTS = {
+    "web": "web-warden:latest",
+    "network": "net-shield:latest",
+    "logs": "log-hunter:latest",
+    "malware": "malware-lab:latest",
+    "code": "code-auditor:latest",
+    "code_writer": "code-forge:latest",
+    "reviewer": "marauder-coder:latest",
+    "docker": "docker-guard:latest",
+    "wifi": "wifi-sentinel:latest",
+    "database": "db-vault:latest",
+    "forensics": "forensic-trace:latest",
+    "api": "api-armor:latest",
+    "automation": "sec-scripter:latest",
+    "report": "aku-v4.2:latest",
+}
+
+ALLOWED_READ_ROOTS = [
+    os.path.abspath(BASE_DIR),
+    os.path.abspath(os.path.expanduser("~/marauder-core")),
+    os.path.abspath(os.path.expanduser("~/marauder-kraken")),
+]
+
+
+def load_facts():
+    if not os.path.exists(FACTS_FILE):
+        return []
+    try:
+        with open(FACTS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def save_facts(facts):
+    os.makedirs(MEMORY_DIR, exist_ok=True)
+    with open(FACTS_FILE, "w", encoding="utf-8") as f:
+        json.dump(facts, f, ensure_ascii=False, indent=2)
+
+
+def add_fact(text):
+    text = text.strip()
+    if not text:
+        return
+    facts = load_facts()
+    facts.append({
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "fact": text,
+    })
+    save_facts(facts[-200:])
+
+
+def search_facts(query, limit=5):
+    facts = load_facts()
+    if not facts:
+        return []
+    words = [w.lower() for w in query.split() if len(w) >= 3]
+    if not words:
+        return [item["fact"] for item in facts[-limit:]]
+    scored = []
+    for item in facts:
+        ft = item.get("fact", "").lower()
+        score = sum(1 for w in words if w in ft)
+        if score > 0:
+            scored.append((score, item.get("fact", "")))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [f for _, f in scored[:limit]] if scored else [item["fact"] for item in facts[-limit:]]
+
+
+def load_session(session_id):
+    os.makedirs(SESSIONS_DIR, exist_ok=True)
+    path = os.path.join(SESSIONS_DIR, f"{session_id}.json")
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def save_session(session_id, messages):
+    os.makedirs(SESSIONS_DIR, exist_ok=True)
+    path = os.path.join(SESSIONS_DIR, f"{session_id}.json")
+    trimmed = messages[-(MAX_HISTORY_TURNS * 2):]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(trimmed, f, ensure_ascii=False, indent=2)
+
+
+def safe_read_file(rel_or_abs_path, max_chars=4000):
+    candidate = rel_or_abs_path.strip()
+    if not os.path.isabs(candidate):
+        candidate = os.path.join(BASE_DIR, candidate)
+    real_path = os.path.realpath(candidate)
+
+    allowed = False
+    for root in ALLOWED_READ_ROOTS:
+        real_root = os.path.realpath(root)
+        if real_path == real_root or real_path.startswith(real_root + os.sep):
+            allowed = True
+            break
+
+    if not allowed:
+        return f"[BLOCKED] Достъпът извън разрешените директории е отказан: {rel_or_abs_path}"
+    if not os.path.isfile(real_path):
+        return f"[NOT FOUND] Файлът не съществува: {real_path}"
+
+    try:
+        with open(real_path, "r", encoding="utf-8", errors="replace") as f:
+            content = f.read(max_chars)
+        return content
+    except Exception as exc:
+        return f"[READ ERROR] {exc}"
+
+
+def stream_chat(model, messages, temperature=0.3, show_output=True):
+    payload = {
+        "model": model,
+        "messages": messages,
+        "stream": True,
+        "keep_alive": KEEP_ALIVE,
+        "options": {
+            "temperature": temperature,
+            "num_ctx": NUM_CTX,
+        },
+    }
+    req = urllib.request.Request(
+        f"{OLLAMA_URL}/api/chat",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+
+    chunks = []
+    try:
+        with urllib.request.urlopen(req, timeout=240) as resp:
+            for raw_line in resp:
+                line = raw_line.decode("utf-8").strip()
+                if not line:
+                    continue
+                data = json.loads(line)
+                piece = data.get("message", {}).get("content", "")
+                if piece:
+                    chunks.append(piece)
+                    if show_output:
+                        print(piece, end="", flush=True)
+                if data.get("done"):
+                    break
+        if show_output:
+            print()
+        return "".join(chunks)
+    except Exception as exc:
+        err = f"\n[OLLAMA ERROR] {model}: {exc}"
+        if show_output:
+            print(err)
+        return err
+
+
+def detect_specialist(user_text):
+    text = user_text.strip()
+    if text.startswith("@"):
+        parts = text[1:].split(None, 1)
+        if parts and parts[0].lower() in SPECIALISTS:
+            role = parts[0].lower()
+            rest = parts[1] if len(parts) > 1 else ""
+            return role, SPECIALISTS[role], rest
+
+    low = text.lower()
+    triggers = [
+        ("api", ["api", "endpoint", "rest", "graphql", "jwt", "token"]),
+        ("web", ["http://", "https://", "xss", "csp", "cookie", "nginx", "уеб"]),
+        ("network", ["порт", "port", "tcp", "udp", "dns", "firewall", "мреж"]),
+        ("logs", ["log", "logs", "syslog", "auth.log", "лог"]),
+        ("docker", ["docker", "container", "compose", "контейнер"]),
+        ("database", ["sql", "sqlite", "postgres", "mysql", "база"]),
+        ("code", ["audit", "vulnerability", "bug", "уязвимост", "ревю"]),
+        ("code_writer", ["напиши код", "скрипт", "python", "bash", "функция"]),
+    ]
+    for role, kws in triggers:
+        if any(k in low for k in kws):
+            return role, SPECIALISTS[role], text
+
+    return None, None, text
+
+
+def build_system_prompt(query_text):
+    relevant_facts = search_facts(query_text, limit=5)
+    facts_block = "\n".join(f"- {f}" for f in relevant_facts) if relevant_facts else "- Няма запазени факти."
+
+    return f"""Ти си MARAUDER-AI — локален личен AI асистент и мозък на системата MARAUDER.
+Отговаряй ясно, конкретно и на български език (освен ако потребителят не поиска друг език).
+Никога не твърди, че си изпълнил команда или сканиране, ако не си го направил.
+Не измисляй факти, файлове или резултати.
+
+Запазена памет за потребителя и проекта:
+{facts_block}"""
+
+
+def main():
+    session_id = sys.argv[1] if len(sys.argv) > 1 else "default"
+    history = load_session(session_id)
+
+    print(f"=== MARAUDER CHAT CORE (session: {session_id}) ===")
+    print(f"Brain: {BRAIN_MODEL} | num_ctx: {NUM_CTX} | keep_alive: {KEEP_ALIVE}")
+    print("Команди: /remember <факт> | /facts | /read <път> | /clear | /exit")
+    print("Специалисти: @web, @api, @network, @logs, @docker, @database, @code, @code_writer\n")
+
+    while True:
+        try:
+            user_input = input("ТИ > ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nИзход.")
+            break
+
+        if not user_input:
+            continue
+
+        if user_input in ("/exit", "/quit"):
+            save_session(session_id, history)
+            print("Сесията е запазена.")
+            break
+
+        if user_input == "/clear":
+            history = []
+            save_session(session_id, history)
+            print("[OK] Историята на текущата сесия е изчистена.")
+            continue
+
+        if user_input == "/facts":
+            facts = load_facts()
+            if not facts:
+                print("[Памет] Няма запазени факти.")
+            else:
+                for idx, item in enumerate(facts[-15:], 1):
+                    print(f"{idx}. {item.get('fact', '')}")
+            continue
+
+        if user_input.startswith("/remember "):
+            fact_text = user_input[len("/remember "):].strip()
+            add_fact(fact_text)
+            print(f"[Запомнено] {fact_text}")
+            continue
+
+        if user_input.startswith("/read "):
+            rel_path = user_input[len("/read "):].strip()
+            print(safe_read_file(rel_path))
+            continue
+
+        role, spec_model, clean_prompt = detect_specialist(user_input)
+        context_note = ""
+
+        if spec_model:
+            print(f"\n[Специалист: {role} -> {spec_model}]")
+            spec_msgs = [
+                {
+                    "role": "system",
+                    "content": (
+                        f"Ти си специализиран модул ({role}). Дай кратък, технически и "
+                        f"практичен анализ без да измисляш реални команди или данни."
+                    ),
+                },
+                {"role": "user", "content": clean_prompt or user_input},
+            ]
+            spec_reply = stream_chat(spec_model, spec_msgs, temperature=0.2, show_output=True)
+            context_note = (
+                f"\n\n[Резултат от специалист {role} ({spec_model})]:\n{spec_reply}"
+            )
+
+        sys_prompt = build_system_prompt(user_input)
+        messages = [{"role": "system", "content": sys_prompt}]
+        messages.extend(history[-(MAX_HISTORY_TURNS * 2):])
+        messages.append({"role": "user", "content": user_input + context_note})
+
+        print("\nMARAUDER > ", end="", flush=True)
+        assistant_reply = stream_chat(BRAIN_MODEL, messages, temperature=0.3, show_output=True)
+
+        history.append({"role": "user", "content": user_input})
+        history.append({"role": "assistant", "content": assistant_reply})
+        save_session(session_id, history)
+
+
+if __name__ == "__main__":
+    main()

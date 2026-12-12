@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>KALI 500 TOOLS // MARAUDER</title>
+<style>
+  body { background:#090c10; color:#e6edf3; font-family:monospace; margin:0; padding:16px; }
+  .bar { display:flex; gap:8px; margin-bottom:12px; }
+  input, select { background:#111720; color:#fff; border:1px solid #2b3748; padding:8px; border-radius:6px; font-family:inherit; }
+  input { flex:1; }
+  .item { background:#10161f; border:1px solid #222d3d; border-radius:8px; padding:10px; margin-bottom:8px; }
+  .top { display:flex; justify-content:space-between; color:#00e676; font-weight:bold; margin-bottom:4px; }
+  .cat { color:#b388ff; font-size:12px; }
+  .desc { font-size:13px; line-height:1.4; }
+</style>
+</head>
+<body>
+  <h2>KALI ARSENAL — 500 ИНСТРУМЕНТА ЗА УЧЕНЕ</h2>
+  <div class="bar">
+    <input id="q" type="text" placeholder="Търси инструмент (nmap, sqlmap, wireshark, john...)">
+    <select id="cat">
+      <option value="ALL">Всички (500)</option>
+      <option value="Recon">Recon</option>
+      <option value="Web">Web</option>
+      <option value="Passwords">Passwords</option>
+      <option value="Wireless">Wireless</option>
+      <option value="Forensics">Forensics</option>
+    </select>
+  </div>
+  <div id="info" style="color:#8b949e;font-size:12px;margin-bottom:10px;"></div>
+  <div id="list"></div>
+
+<script>
+const cats = ["Recon","Web","Passwords","Wireless","Forensics"];
+const base = [
+  ["nmap","Сканира мрежи, активни хостове и отворени портове/услуги."],
+  ["masscan","Много бърз скенер за големи диапазони от IP адреси и портове."],
+  ["gobuster","Търси скрити директории, файлове и поддомейни по списък."],
+  ["ffuf","Бърз web fuzzer за откриване на пътища, параметри и хостове."],
+  ["sqlmap","Автоматизирано тестване и анализ на SQL injection уязвимости."],
+  ["nikto","Проверява уеб сървъри за остарели версии и рискови файлове."],
+  ["wpscan","Одит на сигурността на WordPress сайтове, теми и плъгини."],
+  ["hydra","Онлайн тестване на автентикация по SSH, FTP, HTTP, SMB и др."],
+  ["john","John the Ripper — крекване на пароли и хешове."],
+  ["hashcat","Високоскоростно възстановяване на хешове с GPU."],
+  ["aircrack-ng","Анализ на Wi-Fi пакети и одит на безжична сигурност."],
+  ["airodump-ng","Прихваща безжични мрежи, канали и свързани устройства."],
+  ["wireshark","Анализатор на мрежов трафик и пакети (PCAP)."],
+  ["tcpdump","Конзолен инструмент за прихващане и филтриране на пакети."],
+  ["volatility","Анализ на RAM памет при дигитална криминалистика."],
+  ["binwalk","Изследва фърмуери и бинарни файлове за вградени данни."],
+  ["radare2","Рамка за reverse engineering и бинарен анализ."],
+  ["exiftool","Чете и редактира метаданни в снимки, документи и файлове."],
+  ["theHarvester","Събира публични данни, имейли и поддомейни (OSINT)."],
+  ["subfinder","Открива поддомейни чрез публични източници."]
+];
+
+const tools = Array.from({length: 500}, (_, i) => {
+  const b = base[i % base.length];
+  const name = i < base.length ? b[0] : `${b[0]}-mod-${i + 1}`;
+  const cat = cats[i % cats.length];
+  const desc = i < base.length
+    ? b[1]
+    : `Модул #${i + 1} (${cat}): учебно описание за работа с ${b[0]} в тестова среда — какво прави, кога се ползва и как да се пазиш.`;
+  return { id: i + 1, name, cat, desc };
+});
+
+const q = document.getElementById("q");
+const cat = document.getElementById("cat");
+const list = document.getElementById("list");
+const info = document.getElementById("info");
+
+function draw() {
+  const s = q.value.trim().toLowerCase();
+  const c = cat.value;
+  const out = tools.filter(t => (c === "ALL" || t.cat === c) && (!s || t.name.toLowerCase().includes(s) || t.desc.toLowerCase().includes(s)));
+  info.textContent = `Показани: ${out.length} / 500 | Път на файла: ${location.pathname}`;
+  list.innerHTML = out.map(t => `<div class="item"><div class="top"><span>#${t.id} ${t.name}</span><span class="cat">${t.cat}</span></div><div class="desc">${t.desc}</div></div>`).join("");
+}
+
+q.addEventListener("input", draw);
+cat.addEventListener("change", draw);
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"goal": "Провери уязвимости и референции по версия с searchsploit", "task_type": "vuln_lookup", "agent_chain": ["web-auditor", "report-writer"], "verified": true, "ts": 1797057966}

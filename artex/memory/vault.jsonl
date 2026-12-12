@@ -1,0 +1,1 @@
+{"id": "M-042B5D", "goal": "Направи сайт за ресторант", "mode": "AUTO", "model": "marauder-core-29", "agents": ["code-forge", "verifier-core", "report-writer"], "status": "completed", "verified": true, "date": "2026-12-12T06:49:26.036879+00:00", "result": "Изпълнена задача «Направи сайт за ресторант» чрез агентите code-forge, verifier-core, report-writer."}

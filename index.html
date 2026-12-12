@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARAUDER I/O</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090b0e;
+      color: #e6edf3;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 10px;
+    }
+    header, .llm-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #8b949e;
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .llm-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    select, input[type="number"] {
+      background: #161b22;
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 12px;
+    }
+    #output {
+      flex: 1;
+      background: #000000;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 14px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    #media-preview {
+      display: none;
+      gap: 10px;
+      align-items: center;
+      background: #11161d;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    video {
+      max-height: 110px;
+      border-radius: 4px;
+      background: #000;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      background: #161b22;
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: #58a6ff; }
+    button.active {
+      background: #1f6feb;
+      border-color: #58a6ff;
+      color: #ffffff;
+    }
+    input[type="text"] {
+      width: 100%;
+      background: #0d1117;
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #58a6ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>MARAUDER I/O</strong>
+    <span id="status-mode">PROFILE: GENERAL | 3D: OFF</span>
+  </header>
+
+  <div class="llm-options">
+    <label>
+      MODEL:
+      <select id="llm-model">
+        <option value="default">default (backend)</option>
+        <option value="fast">fast</option>
+        <option value="reasoning">reasoning</option>
+      </select>
+    </label>
+    <label>
+      PROFILE:
+      <select id="llm-profile">
+        <option value="GENERAL">GENERAL</option>
+        <option value="DV_LAWS">DV_LAWS (Закони / ДВ)</option>
+        <option value="3D_CODE">3D_CODE</option>
+      </select>
+    </label>
+    <label>
+      TEMP:
+      <input id="llm-temp" type="number" min="0" max="1" step="0.1" value="0.3" style="width: 68px;" />
+    </label>
+  </div>
+
+  <pre id="output">[READY] Бутоните управляват директно LLM опциите и входовете.</pre>
+
+  <div id="media-preview">
+    <video id="cam-video" autoplay playsinline muted></video>
+    <span id="media-info"></span>
+  </div>
+
+  <div class="controls">
+    <div class="buttons">
+      <button id="btn-run" type="button">RUN</button>
+      <button id="btn-file" type="button">FILE</button>
+      <button id="btn-cam" type="button">CAM</button>
+      <button id="btn-mic" type="button">MIC</button>
+      <button id="btn-3d" type="button">3D MOD</button>
+    </div>
+
+    <input id="file-input" type="file" hidden />
+    <input id="prompt-input" type="text" placeholder="Въведи команда или въпрос (напр. провери нови закони в ДВ)..." />
+  </div>
+
+  <script>
+    const state = {
+      threeDMod: false,
+      camStream: null,
+      micActive: false,
+      recognition: null,
+      selectedFile: null,
+      fileBase64: null,
+    };
+
+    const el = {
+      output: document.getElementById("output"),
+      prompt: document.getElementById("prompt-input"),
+      fileInput: document.getElementById("file-input"),
+      llmModel: document.getElementById("llm-model"),
+      llmProfile: document.getElementById("llm-profile"),
+      llmTemp: document.getElementById("llm-temp"),
+      btnRun: document.getElementById("btn-run"),
+      btnFile: document.getElementById("btn-file"),
+      btnCam: document.getElementById("btn-cam"),
+      btnMic: document.getElementById("btn-mic"),
+      btn3d: document.getElementById("btn-3d"),
+      statusMode: document.getElementById("status-mode"),
+      mediaPreview: document.getElementById("media-preview"),
+      camVideo: document.getElementById("cam-video"),
+      mediaInfo: document.getElementById("media-info"),
+    };
+
+    function log(line) {
+      const time = new Date().toLocaleTimeString("bg-BG");
+      el.output.textContent += `\n[${time}] ${line}`;
+      el.output.scrollTop = el.output.scrollHeight;
+    }
+
+    function updateUI() {
+      const camOn = Boolean(state.camStream);
+      el.statusMode.textContent = `PROFILE: ${el.llmProfile.value} | 3D: ${state.threeDMod ? "ON" : "OFF"} | CAM: ${camOn ? "ON" : "OFF"}`;
+      el.mediaPreview.style.display = camOn || state.selectedFile || state.micActive ? "flex" : "none";
+      el.camVideo.style.display = camOn ? "block" : "none";
+
+      const parts = [];
+      if (state.selectedFile) parts.push(`FILE: ${state.selectedFile.name}`);
+      if (state.micActive) parts.push("MIC: слуша...");
+      el.mediaInfo.textContent = parts.join(" | ");
+    }
+
+    function captureCamFrame() {
+      if (!state.camStream || !el.camVideo.videoWidth) return null;
+      const canvas = document.createElement("canvas");
+      canvas.width = el.camVideo.videoWidth;
+      canvas.height = el.camVideo.videoHeight;
+      canvas.getContext("2d").drawImage(el.camVideo, 0, 0);
+      return canvas.toDataURL("image/jpeg", 0.8);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function runCommand() {
+      const text = el.prompt.value.trim();
+      const camFrame = captureCamFrame();
+
+      if (!text && !state.selectedFile && !camFrame) {
+        log("[WARN] Няма въведен текст, файл или кадър от камера.");
+        return;
+      }
+
+      const payload = {
+        prompt: text,
+        llmOptions: {
+          model: el.llmModel.value,
+          profile: el.llmProfile.value,
+          temperature: Number(el.llmTemp.value) || 0.3,
+          threeDMod: state.threeDMod,
+        },
+        file: state.selectedFile
+          ? { name: state.selectedFile.name, type: state.selectedFile.type, dataUrl: state.fileBase64 }
+          : null,
+        cameraFrame: camFrame,
+      };
+
+      log(`> RUN [${payload.llmOptions.profile} | temp=${payload.llmOptions.temperature} | 3D=${payload.llmOptions.threeDMod}]: ${text || "(медия/файл)"}`);
+      el.btnRun.disabled = true;
+
+      try {
+        const res = await fetch("/api/llm/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        log(data.reply ?? JSON.stringify(data, null, 2));
+        el.prompt.value = "";
+      } catch (err) {
+        log(`[ERR] ${err.message}`);
+      } finally {
+        el.btnRun.disabled = false;
+      }
+    }
+
+    el.btnFile.addEventListener("click", () => el.fileInput.click());
+    el.fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      state.selectedFile = file;
+      state.fileBase64 = await fileToBase64(file);
+      log(`[FILE] Зареден: ${file.name}`);
+      updateUI();
+    });
+
+    el.btnCam.addEventListener("click", async () => {
+      if (state.camStream) {
+        state.camStream.getTracks().forEach((t) => t.stop());
+        state.camStream = null;
+        el.camVideo.srcObject = null;
+        el.btnCam.classList.remove("active");
+        log("[CAM] Изключена.");
+        updateUI();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        state.camStream = stream;
+        el.camVideo.srcObject = stream;
+        el.btnCam.classList.add("active");
+        log("[CAM] Включена.");
+        updateUI();
+      } catch (err) {
+        log(`[ERR] CAM: ${err.message}`);
+      }
+    });
+
+    el.btnMic.addEventListener("click", () => {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (state.micActive) {
+        state.micActive = false;
+        el.btnMic.classList.remove("active");
+        if (state.recognition) state.recognition.stop();
+        log("[MIC] Изключен.");
+        updateUI();
+        return;
+      }
+      if (!SpeechRecognition) {
+        log("[WARN] Браузърът не поддържа Web Speech API.");
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "bg-BG";
+      rec.onstart = () => {
+        state.micActive = true;
+        el.btnMic.classList.add("active");
+        log("[MIC] Слушам...");
+        updateUI();
+      };
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        el.prompt.value = (el.prompt.value + " " + transcript).trim();
+        log(`[MIC] Текст: "${transcript}"`);
+      };
+      rec.onerror = (event) => log(`[ERR] MIC: ${event.error}`);
+      rec.onend = () => {
+        state.micActive = false;
+        el.btnMic.classList.remove("active");
+        updateUI();
+      };
+      state.recognition = rec;
+      rec.start();
+    });
+
+    el.btn3d.addEventListener("click", () => {
+      state.threeDMod = !state.threeDMod;
+      el.btn3d.classList.toggle("active", state.threeDMod);
+      if (state.threeDMod) {
+        el.llmProfile.value = "3D_CODE";
+      } else if (el.llmProfile.value === "3D_CODE") {
+        el.llmProfile.value = "GENERAL";
+      }
+      log(`[3D MOD] ${state.threeDMod ? "ON (профил 3D_CODE)" : "OFF"}`);
+      updateUI();
+    });
+
+    el.llmProfile.addEventListener("change", () => {
+      state.threeDMod = el.llmProfile.value === "3D_CODE";
+      el.btn3d.classList.toggle("active", state.threeDMod);
+      updateUI();
+    });
+
+    el.btnRun.addEventListener("click", runCommand);
+    el.prompt.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runCommand();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1424 @@
+#!/usr/bin/env python3
+"""
+MARAUDER — made by admiralerror----REDSOFTWARETEAM-LTD // Movie Poster + AI Command Center върху /assets/dark.webp
+"""
+
+import base64
+import json
+import os
+import re
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+ARTEX_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = ARTEX_DIR / "assets"
+UPLOADS_DIR = ASSETS_DIR / "uploads"
+
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+import artex.marauder29 as m29  # noqa: E402
+
+HOST = os.environ.get("MARAUDER_UI_HOST", "127.0.0.1")
+PORT = int(os.environ.get("MARAUDER_UI_PORT", "8090"))
+
+AGENT_CATALOG_29 = {
+    "cyber_core": ("Общ анализ", "Общ технически и security анализ."),
+    "api_armor": ("API сигурност", "API endpoints, автентикация, валидация и rate limiting."),
+    "forensic_trace": ("Криминалистика", "Запазване и анализ на дигитални артефакти."),
+    "web_warden": ("Web сигурност", "Уеб приложения, сесии, хедъри и защити."),
+    "yara_smith": ("YARA правила", "Детекционни правила и индикатори."),
+    "kraken_x9": ("Deep Hunt", "Корелация на сигнали и аналитични сценарии."),
+    "recon_master": ("Разузнаване", "Разрешена проверка и разузнаване."),
+    "net_shield": ("Мрежова защита", "Firewall, сегментация и устойчивост."),
+    "packet_eye": ("Пакети", "Мрежови потоци, протоколи и аномалии."),
+    "linux_fortress": ("Linux", "Права, услуги, systemd, логове и hardening."),
+    "log_hunter": ("Логове", "Търсене на индикатори и времеви корелации."),
+    "malware_lab": ("Malware анализ", "Безопасен анализ на подозрителни артефакти."),
+    "rev_eng": ("Reverse eng", "Бинарни структури и статичен/динамичен анализ."),
+    "code_auditor": ("Одит на код", "Проверка на код за логически грешки и уязвимости."),
+    "docker_guard": ("Docker", "Контейнери, образи, volumes и изолация."),
+    "wifi_sentinel": ("Wi-Fi защита", "Безжични конфигурации и защити."),
+    "crypto_vault": ("Криптография", "Алгоритми, ключове и тайни."),
+    "ad_defender": ("Active Directory", "Привилегии, групи и директорийни политики."),
+    "db_vault": ("Database", "Права, заявки, криптиране и бекъпи."),
+    "ir_commander": ("Incident response", "Овладяване, възстановяване и разследване."),
+    "sec_scripter": ("Автоматизация", "Скриптове на Bash/Python с обработка на грешки."),
+    "code_forge": ("Генериране на код", "Създаване на код и архитектура."),
+    "marauder_coder": ("Програмиране", "Инженерно програмиране и интеграции."),
+    "legal_compliance": ("Правна рамка", "Регулаторни граници и отговорност."),
+    "summarizer_agent": ("Обобщения", "Кратко обобщение на ключовите изводи."),
+    "report_writer": ("Доклади", "Структурирани технически отчети."),
+    "threat_intel": ("Threat Intel", "Резервен анализатор за заплахи."),
+    "planner_prime": ("Планиране", "Резервен модел за планове и задачи."),
+    "patch_guard": ("Пачове", "Резервен специалист за актуализации и hardening."),
+}
+
+for _k, (_fn, _desc) in AGENT_CATALOG_29.items():
+    if _k not in m29.AGENTS:
+        m29.AGENTS[_k] = {
+            "model": "marauder-boomkillshot-ai:latest",
+            "fallback": ["cyber-core:latest", "marauder-error:latest", "qwen2.5:7b"],
+            "description": f"{_fn} — {_desc}",
+            "role": _desc,
+        }
+
+HTML_PAGE = """<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MARAUDER — made by admiralerror----REDSOFTWARETEAM-LTD</title>
+  <style>
+    :root {
+      --black: #050507;
+      --gunmetal: #17191f;
+      --metal-border: #343a46;
+      --red-btn: #b91c1c;
+      --red-bright: #dc2626;
+      --neon-blue: #38bdf8;
+      --user-white: #ffffff;
+      --ai-yellow: #fde047;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--user-white);
+      background-color: #050507;
+      background-image: url("/assets/official.webp");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    #smokeSparksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body.bg-clean .poster-shell {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bg-exit-chip {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 90;
+      background: rgba(185, 28, 28, 0.92);
+      color: #ffffff;
+      border: 1.5px solid #fde047;
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    body.bg-clean .bg-exit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .poster-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 10px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.18s ease;
+    }
+
+    /* 1. HEADER (~120px): ЛЯВО KING SKULL | ЦЕНТЪР MARAUDER | ДЯСНО DRAGON */
+    .poster-header {
+      min-height: 120px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      background: rgba(8, 9, 12, 0.42);
+      display: grid;
+      grid-template-columns: 150px 1fr 150px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .poster-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: auto;
+      }
+      .flank-badge { justify-content: center; }
+    }
+
+    .flank-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      user-select: none;
+    }
+
+    .flank-icon {
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .flank-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      text-shadow: 0 2px 4px #000;
+    }
+
+    .center-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(34px, 4.8vw, 54px);
+      font-weight: 950;
+      letter-spacing: 5px;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: #ff1e2d;
+      -webkit-text-stroke: 1.2px #450509;
+      text-shadow: 0 4px 14px #000000;
+    }
+
+    .brand-sub {
+      font-size: clamp(12px, 1.35vw, 16px);
+      font-weight: 950;
+      letter-spacing: 1.2px;
+      color: #ff2e3d;
+      text-shadow: 0 2px 6px #000000;
+    }
+
+    /* 2. HERO IMAGE STAGE (360-400px): отворен прозорец към фона без покриващи панели */
+    .hero-poster-stage {
+      position: relative;
+      height: clamp(350px, 40vh, 410px);
+      border-radius: 8px;
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      background-color: rgba(8, 9, 12, 0.14);
+      background-image:
+        linear-gradient(180deg, rgba(5, 5, 7, 0.08) 0%, rgba(5, 5, 7, 0.04) 55%, rgba(5, 5, 7, 0.48) 100%),
+        url("/assets/official.webp");
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+
+    .hero-top-tag {
+      align-self: center;
+      padding: 3px 12px;
+      border-radius: 4px;
+      background: rgba(8, 9, 12, 0.56);
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #fecaca;
+    }
+
+    /* 3. СРЕДАТА: Огромен MARAUDER CORE с пулсиращ реактор ◉ */
+    .core-reactor-center {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .reactor-orb {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid #ef4444;
+      background: radial-gradient(circle, rgba(254, 226, 226, 0.95) 0%, rgba(220, 38, 38, 0.82) 38%, rgba(127, 29, 29, 0.25) 72%, transparent 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: reactorPulse 2.2s infinite ease-in-out;
+    }
+
+    .core-watermark.pulsing .reactor-orb,
+    .reactor-orb.active-pulse {
+      animation: reactorFastPulse 0.65s infinite alternate ease-in-out;
+    }
+
+    .reactor-dot {
+      font-size: 34px;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 0 12px #ff1e2d;
+    }
+
+    @keyframes reactorPulse {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes reactorFastPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.16); }
+    }
+
+    .core-giant-title {
+      font-size: clamp(24px, 3.3vw, 40px);
+      font-weight: 950;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 3px 12px #000000;
+    }
+
+    /* Тънка линия под реактора */
+    .thin-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(52, 58, 70, 0.85);
+      background: rgba(12, 14, 18, 0.78);
+    }
+
+    .red-white-pill {
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--red-btn);
+      border: 1px solid #ef4444;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brain-brutal-pill {
+      padding: 4px 11px;
+      border-radius: 4px;
+      background: #45060b;
+      border: 1.5px solid #ff2438;
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.7px;
+      color: #ff4d5a;
+      text-transform: uppercase;
+    }
+
+    .voice-btn-top {
+      background: var(--red-btn);
+      color: #ffffff;
+      border: 1px solid #f87171;
+      border-radius: 4px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .voice-btn-top:hover { background: var(--red-bright); }
+    .voice-btn-top.active { background: #7f1d1d; border-color: var(--ai-yellow); color: #ffffff; }
+
+    /* 4. ИНТЕРФЕЙС ПОД ФОНА: AGENTS | CHAT | TERMINAL */
+    .command-deck-grid {
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 230px 1fr 255px;
+      gap: 10px;
+    }
+
+    @media (max-width: 1020px) {
+      .command-deck-grid { grid-template-columns: 1fr; }
+    }
+
+    .box {
+      min-height: 360px;
+      max-height: 540px;
+      border: 1px solid var(--metal-border);
+      border-radius: 6px;
+      background: rgba(14, 16, 20, 0.76);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .box-header {
+      padding: 7px 11px;
+      background: rgba(23, 25, 31, 0.92);
+      border-bottom: 1px solid var(--metal-border);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .agents-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .agent-item {
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: rgba(18, 22, 32, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--neon-blue);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .agent-item:hover {
+      border-color: var(--red-bright);
+      background: rgba(185, 28, 28, 0.35);
+      color: #7dd3fc;
+    }
+
+    .agent-item.selected {
+      border-color: var(--red-bright);
+      background: rgba(185, 28, 28, 0.55);
+      color: #ffffff;
+    }
+
+    .agent-fn-hint { font-size: 10px; color: #93c5fd; font-weight: 700; }
+
+    .chat-subbar {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--metal-border);
+      background: rgba(12, 14, 18, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .think-state { font-weight: 800; color: #fca5a5; letter-spacing: 0.5px; }
+    .chat-selectors { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    select.router-red-sel {
+      background: rgba(127, 15, 22, 0.92);
+      color: #ffffff;
+      border: 1px solid #ef4444;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    select.router-red-sel option { background: #3b060a; color: #ffffff; }
+
+    select.agent-redblue-sel {
+      background: rgba(127, 15, 22, 0.92);
+      color: var(--neon-blue);
+      border: 1px solid #ef4444;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    select.agent-redblue-sel option { background: #1b060b; color: #7dd3fc; }
+
+    .chk-label { display: inline-flex; align-items: center; gap: 4px; color: #e5e7eb; font-weight: 700; cursor: pointer; }
+
+    .chat-stream {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: rgba(6, 7, 10, 0.45);
+    }
+
+    .msg {
+      max-width: 95%;
+      font-size: clamp(19px, 2.1vw, 25px);
+      font-weight: 900;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user { align-self: flex-end; text-align: right; color: var(--user-white); }
+    .msg.ai { align-self: flex-start; text-align: left; color: var(--ai-yellow); }
+
+    .msg-role {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      color: #d1d5db;
+    }
+
+    .msg img, .msg video {
+      display: inline-block;
+      max-width: 280px;
+      max-height: 210px;
+      border-radius: 4px;
+      margin-top: 8px;
+      border: 1px solid var(--metal-border);
+    }
+
+    .chat-dock {
+      border-top: 1px solid var(--metal-border);
+      background: rgba(23, 25, 31, 0.92);
+      padding: 8px 10px;
+    }
+
+    .attach-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--metal-border);
+      border-radius: 4px;
+      background: rgba(5, 5, 7, 0.9);
+      font-size: 12px;
+      color: var(--ai-yellow);
+    }
+
+    .attach-bar.show { display: flex; }
+    .attach-bar img, .attach-bar video { width: 34px; height: 34px; object-fit: cover; }
+
+    .dock-row { display: flex; align-items: flex-end; gap: 7px; flex-wrap: wrap; }
+
+    .red-media-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--red-btn);
+      color: #ffffff;
+      border: 1px solid #f87171;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .red-media-btn:hover { background: var(--red-bright); }
+    .red-media-btn.active { background: #7f1d1d; border-color: var(--ai-yellow); color: var(--ai-yellow); }
+
+    textarea#promptBox {
+      flex: 1;
+      min-width: 170px;
+      min-height: 40px;
+      max-height: 115px;
+      resize: none;
+      background: rgba(5, 5, 7, 0.88);
+      color: var(--user-white);
+      font-weight: 800;
+      border: 1px solid var(--metal-border);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea#promptBox:focus { border-color: var(--red-bright); }
+
+    .send-cmd-btn {
+      background: var(--red-btn);
+      color: #ffffff;
+      border: 1px solid #ef4444;
+      border-radius: 4px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+    }
+
+    .send-cmd-btn:hover { background: var(--red-bright); }
+
+    .term-log {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #e5e7eb;
+      background: rgba(6, 7, 9, 0.72);
+    }
+
+    .log-row { margin-bottom: 4px; word-break: break-word; }
+    .log-ts { color: #9ca3af; }
+    .log-red { color: #f87171; }
+    .log-yel { color: #fde047; }
+
+    .cam-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .cam-modal.open { display: flex; }
+    .cam-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--gunmetal);
+      border: 1.5px solid var(--red-bright);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cam-card video { width: 100%; max-height: 290px; background: #000; }
+    .cam-btns { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <canvas id="smokeSparksCanvas"></canvas>
+
+  <button type="button" class="bg-exit-chip" id="bgExitBtn" onclick="toggleBgView()">
+    <span>BG VIEW: ON</span>
+    <span>· Върни таблото</span>
+  </button>
+
+  <div class="poster-shell" id="coreWatermark">
+    <header class="poster-header">
+      <div class="flank-badge" aria-label="King Skull">
+        <span class="flank-icon">☠</span>
+        <span class="flank-label">KING SKULL</span>
+      </div>
+
+      <div class="center-title-wrap">
+        <h1 class="brand-title">MARAUDER</h1>
+        <div class="brand-sub">made by admiralerror----REDSOFTWARETEAM-LTD</div>
+      </div>
+
+      <div class="flank-badge" aria-label="Dragon">
+        <span class="flank-icon">🐉</span>
+        <span class="flank-label">DRAGON</span>
+      </div>
+    </header>
+
+    <section class="hero-poster-stage" aria-label="Poster Hero Stage">
+      <div class="hero-top-tag">DARKWEBARMY · CREW &amp; ARTWORK STAGE</div>
+
+      <div class="core-reactor-center">
+        <div class="reactor-orb" id="reactorOrb">
+          <span class="reactor-dot">◉</span>
+        </div>
+        <div class="core-giant-title">MARAUDER CORE</div>
+      </div>
+
+      <div style="height:6px;"></div>
+    </section>
+
+    <div class="thin-status-bar">
+      <span class="red-white-pill" id="stModels">31 MODELS ONLINE</span>
+      <span class="red-white-pill" id="stAgents">29 READY AGENT</span>
+      <span class="red-white-pill" id="stMemory">MEMORY ACTIVE</span>
+      <span class="brain-brutal-pill" id="stBrain">BRAIN: MARAUDER BOMB KILL SHOT - I L</span>
+      <button type="button" class="voice-btn-top" id="voiceModeBtn" onclick="toggleVoiceAuto()">
+        VOICE MODE
+      </button>
+      <button type="button" class="voice-btn-top" id="bgViewBtn" onclick="toggleBgView()">
+        BG VIEW
+      </button>
+    </div>
+
+    <div class="command-deck-grid">
+      <aside class="box">
+        <div class="box-header">
+          <span>AGENTS</span>
+          <span style="color:#93c5fd;font-size:10px;">29</span>
+        </div>
+        <div class="agents-list" id="agentsList"></div>
+      </aside>
+
+      <main class="box">
+        <div class="chat-subbar">
+          <div class="think-state" id="thinkState">STANDBY</div>
+          <div class="chat-selectors">
+            <select id="agentSel" class="agent-redblue-sel" onchange="syncAgentSelection()">
+              <option value="">Agent: Auto</option>
+            </select>
+            <select id="profileSel" class="router-red-sel">
+              <option value="">Router: Auto</option>
+              <option value="quick_audit">quick_audit</option>
+              <option value="code_api">code_api</option>
+              <option value="full_chain">full_chain</option>
+            </select>
+            <label class="chk-label">
+              <input type="checkbox" id="ttsChk" /> Voice Reply
+            </label>
+          </div>
+        </div>
+
+        <div class="chat-stream" id="chatStream">
+          <div class="msg ai">
+            <div class="msg-role">MARAUDER</div>
+            Системата е готова. Твоите реплики са в бяло, моите — в жълто.
+          </div>
+        </div>
+
+        <div class="chat-dock">
+          <div class="attach-bar" id="attachBar">
+            <img id="attImg" src="" alt="" style="display:none;" />
+            <video id="attVid" src="" controls style="display:none;"></video>
+            <span id="attName"></span>
+            <button type="button" class="red-media-btn" onclick="clearAttachment()">Remove</button>
+          </div>
+
+          <div class="dock-row">
+            <input type="file" id="fileInput" accept="image/*,video/*" style="display:none" onchange="onFileChange(event)" />
+
+            <button type="button" class="red-media-btn" onclick="document.getElementById('fileInput').click()">
+              <svg width="15" height="13" viewBox="0 0 20 16" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                <path d="M1 3h6l2 2h10v9H1V3z" fill="rgba(255,255,255,0.16)" />
+              </svg>
+              <span>File</span>
+            </button>
+
+            <button type="button" class="red-media-btn" onclick="openCam('photo')">
+              <svg width="16" height="13" viewBox="0 0 22 16" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="18" height="10" rx="2" fill="rgba(255,255,255,0.16)" />
+                <circle cx="11" cy="9" r="3" />
+                <path d="M7 4l1.5-2h5L15 4" />
+              </svg>
+              <span>Photo</span>
+            </button>
+
+            <button type="button" class="red-media-btn" onclick="openCam('video')">
+              <svg width="24" height="13" viewBox="0 0 32 16" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="3" width="19" height="10" rx="2" fill="rgba(255,255,255,0.16)" />
+                <polygon points="21,6 30,3 30,13 21,10" fill="rgba(255,255,255,0.22)" />
+              </svg>
+              <span>Video</span>
+            </button>
+
+            <button type="button" class="red-media-btn" id="micBtn" onclick="toggleMic()">
+              <svg width="14" height="15" viewBox="0 0 18 20" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                <rect x="6" y="1" width="6" height="10" rx="3" fill="rgba(255,255,255,0.22)" />
+                <path d="M3 9a6 6 0 0 0 12 0" />
+                <line x1="9" y1="15" x2="9" y2="19" />
+                <line x1="5" y1="19" x2="13" y2="19" />
+              </svg>
+              <span>Mic</span>
+            </button>
+
+            <textarea
+              id="promptBox"
+              rows="1"
+              placeholder="Write command..."
+              oninput="pulseCore()"
+              onkeydown="onPromptKey(event)"
+            ></textarea>
+            <button type="button" class="send-cmd-btn" id="sendBtn" onclick="sendPrompt()">SEND</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="box">
+        <div class="box-header">
+          <span>TERMINAL</span>
+          <span style="color:#9ca3af;font-size:10px;">LIVE</span>
+        </div>
+        <div class="term-log" id="termLog"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="cam-modal" id="camModal">
+    <div class="cam-card">
+      <div id="camTitle" style="font-weight:900;font-size:14px;">Camera</div>
+      <video id="camVideo" autoplay playsinline muted></video>
+      <canvas id="camCanvas" style="display:none;"></canvas>
+      <div class="cam-btns">
+        <button type="button" class="red-media-btn" id="snapBtn" onclick="takePhoto()">Capture</button>
+        <button type="button" class="red-media-btn" id="recBtn" onclick="toggleRec()">Record</button>
+        <button type="button" class="red-media-btn" onclick="closeCam()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AGENTS_29 = __AGENTS_JSON__;
+
+    let attUrl = null;
+    let attName = null;
+    let attKind = 'image';
+
+    let streamRef = null;
+    let recorder = null;
+    let recChunks = [];
+    let recording = false;
+
+    let speechObj = null;
+    let listening = false;
+    let autoVoiceSend = false;
+    let coreTimer = null;
+
+    function toggleBgView() {
+      document.body.classList.toggle('bg-clean');
+      const active = document.body.classList.contains('bg-clean');
+      document.getElementById('bgViewBtn').classList.toggle('active', active);
+      logLine(active ? 'BG VIEW ON' : 'BG VIEW OFF', 'yel');
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function logLine(msg, tone) {
+      const el = document.getElementById('termLog');
+      const d = new Date();
+      const ts = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+      const cls = tone === 'red' ? 'log-red' : (tone === 'yel' ? 'log-yel' : '');
+      const row = document.createElement('div');
+      row.className = 'log-row ' + cls;
+      row.innerHTML = `<span class="log-ts">[${ts}]</span> ${esc(msg)}`;
+      el.appendChild(row);
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function pulseCore() {
+      const orb = document.getElementById('reactorOrb');
+      orb.classList.add('active-pulse');
+      clearTimeout(coreTimer);
+      coreTimer = setTimeout(() => {
+        if (!document.getElementById('sendBtn').disabled) orb.classList.remove('active-pulse');
+      }, 850);
+    }
+
+    function buildAgents() {
+      const list = document.getElementById('agentsList');
+      const sel = document.getElementById('agentSel');
+
+      const autoRow = document.createElement('div');
+      autoRow.className = 'agent-item selected';
+      autoRow.dataset.agent = '';
+      autoRow.innerHTML = '<span>AUTO</span><span class="agent-fn-hint">router</span>';
+      autoRow.onclick = () => selectAgent('');
+      list.appendChild(autoRow);
+
+      Object.entries(AGENTS_29).forEach(([key, info]) => {
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = `${key} — ${info.fn}`;
+        sel.appendChild(opt);
+
+        const row = document.createElement('div');
+        row.className = 'agent-item';
+        row.dataset.agent = key;
+        row.innerHTML = `<span>${esc(key)}</span><span class="agent-fn-hint">${esc(info.fn)}</span>`;
+        row.onclick = () => selectAgent(key);
+        list.appendChild(row);
+      });
+    }
+
+    function selectAgent(key) {
+      document.getElementById('agentSel').value = key;
+      document.querySelectorAll('.agent-item').forEach(item => {
+        item.classList.toggle('selected', item.dataset.agent === key);
+      });
+      logLine(key ? `AGENT SET: ${key}` : 'AGENT SET: AUTO', 'yel');
+    }
+
+    function syncAgentSelection() {
+      selectAgent(document.getElementById('agentSel').value);
+    }
+
+    function addMsg(role, tag, text, imgUrl, vidUrl) {
+      const stream = document.getElementById('chatStream');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      let html = `<div class="msg-role">${esc(tag)}</div>`;
+      if (text) html += `<div>${esc(text)}</div>`;
+      if (imgUrl) html += `<img src="${esc(imgUrl)}" alt="" />`;
+      if (vidUrl) html += `<video src="${esc(vidUrl)}" controls></video>`;
+      div.innerHTML = html;
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
+      return div;
+    }
+
+    function onPromptKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendPrompt();
+      }
+    }
+
+    function setAttachment(url, name, kind) {
+      attUrl = url;
+      attName = name;
+      attKind = kind;
+      const img = document.getElementById('attImg');
+      const vid = document.getElementById('attVid');
+      img.style.display = 'none';
+      vid.style.display = 'none';
+      if (kind === 'video') { vid.src = url; vid.style.display = 'block'; }
+      else { img.src = url; img.style.display = 'block'; }
+      document.getElementById('attName').textContent = name;
+      document.getElementById('attachBar').classList.add('show');
+    }
+
+    function clearAttachment() {
+      attUrl = null; attName = null; attKind = 'image';
+      document.getElementById('fileInput').value = '';
+      document.getElementById('attachBar').classList.remove('show');
+      document.getElementById('attImg').src = '';
+      document.getElementById('attVid').src = '';
+      document.getElementById('attName').textContent = '';
+    }
+
+    async function uploadMedia(filename, dataUrl, kind) {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename, data_url: dataUrl })
+      });
+      const d = await res.json();
+      if (!res.ok || !d.url) throw new Error(d.error || res.statusText);
+      setAttachment(d.url, filename, kind);
+      logLine(`ATTACHED: ${filename}`, 'yel');
+    }
+
+    async function onFileChange(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const isVid = f.type.startsWith('video/') || /\.(mp4|webm|mov|mkv)$/i.test(f.name);
+      const r = new FileReader();
+      r.onload = async () => {
+        try { await uploadMedia(f.name, r.result, isVid ? 'video' : 'image'); }
+        catch (err) { logLine('UPLOAD ERR: ' + err, 'red'); }
+      };
+      r.readAsDataURL(f);
+    }
+
+    async function openCam(mode) {
+      document.getElementById('camTitle').textContent = mode === 'video' ? 'Video Capture' : 'Photo Capture';
+      document.getElementById('snapBtn').style.display = mode === 'photo' ? 'inline-block' : 'none';
+      document.getElementById('recBtn').style.display = mode === 'video' ? 'inline-block' : 'none';
+      document.getElementById('camModal').classList.add('open');
+      try {
+        streamRef = await navigator.mediaDevices.getUserMedia({ video: true, audio: mode === 'video' });
+        document.getElementById('camVideo').srcObject = streamRef;
+      } catch (err) {
+        logLine('CAM ERR: ' + err, 'red');
+        closeCam();
+      }
+    }
+
+    function closeCam() {
+      if (recorder && recording) { recorder.stop(); recording = false; }
+      if (streamRef) { streamRef.getTracks().forEach(t => t.stop()); streamRef = null; }
+      document.getElementById('camVideo').srcObject = null;
+      document.getElementById('camModal').classList.remove('open');
+      document.getElementById('recBtn').textContent = 'Record';
+    }
+
+    async function takePhoto() {
+      const v = document.getElementById('camVideo');
+      const c = document.getElementById('camCanvas');
+      if (!v.videoWidth || !v.videoHeight) return;
+      c.width = v.videoWidth; c.height = v.videoHeight;
+      c.getContext('2d').drawImage(v, 0, 0);
+      const url = c.toDataURL('image/jpeg', 0.9);
+      closeCam();
+      await uploadMedia('capture.jpg', url, 'image');
+    }
+
+    function toggleRec() {
+      const b = document.getElementById('recBtn');
+      if (!recording) {
+        if (!streamRef) return;
+        recChunks = [];
+        try { recorder = new MediaRecorder(streamRef); }
+        catch (_) { recorder = new MediaRecorder(streamRef, { mimeType: 'video/webm' }); }
+        recorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+        recorder.onstop = async () => {
+          const blob = new Blob(recChunks, { type: 'video/webm' });
+          const r = new FileReader();
+          r.onload = async () => { await uploadMedia('capture.webm', r.result, 'video'); };
+          r.readAsDataURL(blob);
+        };
+        recorder.start();
+        recording = true;
+        b.textContent = 'Stop';
+      } else if (recorder) {
+        recorder.stop();
+        recording = false;
+        b.textContent = 'Record';
+        closeCam();
+      }
+    }
+
+    function listenVoice(autoSend) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const mic = document.getElementById('micBtn');
+      if (!SR) { logLine('VOICE API UNAVAILABLE', 'red'); return; }
+      if (listening && speechObj) { speechObj.stop(); return; }
+
+      speechObj = new SR();
+      speechObj.lang = 'bg-BG';
+      speechObj.interimResults = false;
+      speechObj.onresult = (e) => {
+        const txt = (e.results[0][0].transcript || '').trim();
+        if (!txt) return;
+        document.getElementById('promptBox').value = txt;
+        pulseCore();
+        logLine(`VOICE: ${txt}`, 'yel');
+        if (autoSend || autoVoiceSend) sendPrompt();
+      };
+      speechObj.onerror = (ev) => logLine('VOICE ERR: ' + (ev.error || 'err'), 'red');
+      speechObj.onend = () => {
+        listening = false;
+        mic.classList.remove('active');
+        if (autoVoiceSend && !document.getElementById('sendBtn').disabled) {
+          setTimeout(() => { if (autoVoiceSend && !listening) listenVoice(true); }, 450);
+        }
+      };
+      speechObj.start();
+      listening = true;
+      mic.classList.add('active');
+    }
+
+    function toggleMic() { listenVoice(false); }
+
+    function toggleVoiceAuto() {
+      autoVoiceSend = !autoVoiceSend;
+      const btn = document.getElementById('voiceModeBtn');
+      btn.classList.toggle('active', autoVoiceSend);
+      btn.textContent = autoVoiceSend ? 'VOICE MODE: ON' : 'VOICE MODE';
+      if (autoVoiceSend) listenVoice(true);
+      else if (speechObj && listening) speechObj.stop();
+    }
+
+    function speakText(t) {
+      if (!document.getElementById('ttsChk').checked || !('speechSynthesis' in window) || !t) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t.slice(0, 700));
+      u.lang = /[а-яА-Я]/.test(t) ? 'bg-BG' : 'en-US';
+      window.speechSynthesis.speak(u);
+    }
+
+    async function sendPrompt() {
+      const box = document.getElementById('promptBox');
+      let text = box.value.trim();
+      const mUrl = attUrl, mName = attName, mKind = attKind;
+      if (!text && !mUrl) return;
+      if (!text && mUrl) {
+        text = mKind === 'video' ? `Анализирай видео (${mName || 'video'}).` : `Анализирай снимка (${mName || 'image'}).`;
+      }
+
+      addMsg('user', 'YOU', text, mKind === 'image' ? mUrl : null, mKind === 'video' ? mUrl : null);
+      box.value = '';
+      clearAttachment();
+      logLine('TASK RECEIVED', 'yel');
+
+      const orb = document.getElementById('reactorOrb');
+      orb.classList.add('active-pulse');
+      const sendBtn = document.getElementById('sendBtn');
+      sendBtn.disabled = true;
+
+      const stateEl = document.getElementById('thinkState');
+      stateEl.textContent = '[ROUTING TASK]';
+      const pending = addMsg('ai', 'MARAUDER', '...', null, null);
+
+      const finalTask = mUrl ? `${text}\n[Attachment (${mKind}): ${mUrl}]` : text;
+      const agent = document.getElementById('agentSel').value || null;
+      const profile = document.getElementById('profileSel').value || null;
+
+      try {
+        const res = await fetch('/api/mission', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ task: finalTask, agent, profile, use_summarizer: true, use_report: false })
+        });
+        const d = await res.json();
+        if (!res.ok || d.error) {
+          stateEl.textContent = '[ERROR]';
+          pending.innerHTML = '<div class="msg-role">ERROR</div>' + esc(d.error || res.statusText);
+          logLine('ERR: ' + (d.error || res.statusText), 'red');
+        } else {
+          const steps = (d.steps || []).map(s => s.agent).join(' -> ') || (agent || 'core');
+          const ans = d.final_answer || '';
+          stateEl.textContent = `[DONE] ${steps}`;
+          pending.innerHTML = `<div class="msg-role">MARAUDER · ${esc(steps)}</div>` + esc(ans);
+          logLine(`DONE (${steps})`, 'yel');
+          speakText(ans);
+        }
+      } catch (err) {
+        stateEl.textContent = '[OFFLINE]';
+        pending.innerHTML = '<div class="msg-role">ERROR</div>' + esc(String(err));
+        logLine('NET ERR: ' + err, 'red');
+      } finally {
+        sendBtn.disabled = false;
+        orb.classList.remove('active-pulse');
+        const stream = document.getElementById('chatStream');
+        stream.scrollTop = stream.scrollHeight;
+      }
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const d = await res.json();
+        const mCount = (d.installed_models || []).length || 31;
+        const aCount = (d.agents || []).length || 29;
+        document.getElementById('stModels').textContent = `${mCount} MODELS ONLINE`;
+        document.getElementById('stAgents').textContent = `${aCount} READY AGENT`;
+        document.getElementById('stMemory').textContent = 'MEMORY ACTIVE';
+        document.getElementById('stBrain').textContent = 'BRAIN: MARAUDER BOMB KILL SHOT - I L';
+        logLine('OLLAMA CONNECTED', 'yel');
+        logLine(`MEMORY LOADED (${d.facts_count || 0})`, 'yel');
+      } catch (_) {
+        document.getElementById('stBrain').textContent = 'BRAIN: MARAUDER BOMB KILL SHOT - I L';
+        logLine('STATUS OFFLINE', 'red');
+      }
+    }
+
+    (function smokeAndSparks() {
+      const c = document.getElementById('smokeSparksCanvas');
+      const ctx = c.getContext('2d');
+      let w = 0, h = 0;
+
+      const smokes = Array.from({ length: 10 }, () => ({
+        x: Math.random() * 1600,
+        y: Math.random() * 900,
+        r: 90 + Math.random() * 130,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.14 - Math.random() * 0.2,
+        a: 0.02 + Math.random() * 0.03
+      }));
+
+      const sparks = Array.from({ length: 28 }, () => ({
+        x: Math.random() * 1600,
+        y: Math.random() * 900,
+        vx: (Math.random() - 0.5) * 0.75,
+        vy: -0.55 - Math.random() * 1.3,
+        size: 1 + Math.random() * 1.8,
+        alpha: 0.3 + Math.random() * 0.55
+      }));
+
+      function resize() {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        smokes.forEach(s => {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.y + s.r < 0) { s.y = h + s.r; s.x = Math.random() * w; }
+          if (s.x < -s.r) s.x = w + s.r;
+          if (s.x > w + s.r) s.x = -s.r;
+          const g = ctx.createRadialGradient(s.x, s.y, 10, s.x, s.y, s.r);
+          g.addColorStop(0, `rgba(120, 12, 18, ${s.a})`);
+          g.addColorStop(0.55, `rgba(32, 34, 42, ${s.a * 0.8})`);
+          g.addColorStop(1, 'rgba(5, 5, 7, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        sparks.forEach(p => {
+          p.x += p.vx + Math.sin(p.y * 0.02) * 0.22;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          ctx.fillStyle = `rgba(220, 38, 38, ${p.alpha})`;
+          ctx.fillRect(p.x, p.y, p.size, p.size * 1.8);
+        });
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    logLine('AGENT ONLINE', 'yel');
+    buildAgents();
+    loadStatus();
+  </script>
+</body>
+</html>
+""".replace(
+    "__AGENTS_JSON__",
+    json.dumps(
+        {k: {"fn": v[0], "desc": v[1]} for k, v in AGENT_CATALOG_29.items()},
+        ensure_ascii=False,
+    ),
+)
+
+
+class MarauderHandler(BaseHTTPRequestHandler):
+    def _send_html(self, html: str, status: int = 200) -> None:
+        raw = html.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _send_json(self, status: int, payload: dict) -> None:
+        raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        path_only = parsed.path
+
+        if path_only in ("/", "/index.html"):
+            return self._send_html(HTML_PAGE)
+
+        if path_only in ("/assets/official.webp", "/assets/dark.webp"):
+            try:
+                official = ASSETS_DIR / "official.jpg"
+                fallback = ASSETS_DIR / "dark.webp"
+                if official.is_file():
+                    img = official
+                    mime = "image/jpeg"
+                else:
+                    img = fallback
+                    mime = "image/webp"
+                body = img.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", mime)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            except Exception as err:
+                return self._send_json(404, {"success": False, "error": str(err)})
+
+        if path_only.startswith("/assets/uploads/"):
+            rel_name = os.path.basename(path_only)
+            target = (UPLOADS_DIR / rel_name).resolve()
+            if UPLOADS_DIR.resolve() not in target.parents or not target.is_file():
+                return self._send_json(404, {"success": False, "error": "File not found"})
+            ext = target.suffix.lower()
+            mime_map = {
+                ".png": "image/png",
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".webp": "image/webp",
+                ".gif": "image/gif",
+                ".mp4": "video/mp4",
+                ".webm": "video/webm",
+                ".mov": "video/quicktime",
+            }
+            ctype = mime_map.get(ext, "application/octet-stream")
+            body = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path_only == "/api/status":
+            installed = m29.list_ollama_models()
+            resolved_brain = m29.resolve_brain_model(installed)
+            return self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "ollama_host": m29.OLLAMA_HOST,
+                    "master_brain": m29.MASTER_BRAIN,
+                    "resolved_brain": resolved_brain,
+                    "installed_models": installed,
+                    "agents": list(AGENT_CATALOG_29.keys()),
+                    "profiles": list(m29.PROFILES.keys()),
+                    "facts_count": len(m29.load_facts()),
+                },
+            )
+
+        return self._send_json(404, {"success": False, "error": "Not found"})
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+
+        try:
+            content_len = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(content_len) if content_len > 0 else b"{}"
+            data = json.loads(raw_body.decode("utf-8"))
+        except Exception as exc:
+            return self._send_json(400, {"success": False, "error": f"Invalid JSON: {exc}"})
+
+        if parsed.path == "/api/upload":
+            data_url = str(data.get("data_url") or "")
+            orig_name = str(data.get("filename") or "upload.bin")
+            match = re.match(r"^data:([a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+);base64,(.+)$", data_url, re.DOTALL)
+            if not match:
+                return self._send_json(400, {"success": False, "error": "Invalid media data_url"})
+
+            mime = match.group(1).lower()
+            b64_payload = match.group(2)
+            ext_map = {
+                "image/png": ".png",
+                "image/jpeg": ".jpg",
+                "image/jpg": ".jpg",
+                "image/webp": ".webp",
+                "image/gif": ".gif",
+                "video/mp4": ".mp4",
+                "video/webm": ".webm",
+                "video/quicktime": ".mov",
+            }
+            ext = ext_map.get(mime, Path(orig_name).suffix.lower() or ".bin")
+            if ext not in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".mov"}:
+                return self._send_json(400, {"success": False, "error": "Unsupported media type"})
+
+            try:
+                media_bytes = base64.b64decode(b64_payload, validate=True)
+            except Exception as exc:
+                return self._send_json(400, {"success": False, "error": f"Base64 decode failed: {exc}"})
+
+            if len(media_bytes) > 50 * 1024 * 1024:
+                return self._send_json(400, {"success": False, "error": "File too large (max 50 MB)"})
+
+            UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+            safe_stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", Path(orig_name).stem)[:32] or "media"
+            fname = f"{int(time.time() * 1000)}_{safe_stem}{ext}"
+            out_path = UPLOADS_DIR / fname
+            out_path.write_bytes(media_bytes)
+            return self._send_json(200, {"success": True, "url": f"/assets/uploads/{fname}"})
+
+        if parsed.path != "/api/mission":
+            return self._send_json(404, {"success": False, "error": "Not found"})
+
+        task = str(data.get("task") or "").strip()
+        if not task:
+            return self._send_json(400, {"success": False, "error": "Missing 'task'"})
+
+        profile = data.get("profile") or None
+        explicit_agent = data.get("agent") or None
+        use_summarizer = bool(data.get("use_summarizer", False))
+        use_report = bool(data.get("use_report", False))
+
+        result = m29.execute_mission(task=task, explicit_agent=explicit_agent, profile=profile)
+        installed = m29.list_ollama_models()
+        facts = m29.load_facts()
+        bus = [s["bus_entry"] for s in result.get("steps", [])]
+
+        if use_summarizer:
+            sum_step = m29.run_specialist("summarizer_agent", task, bus, facts, installed)
+            result["steps"].append(sum_step)
+            bus.append(sum_step["bus_entry"])
+
+        if use_report:
+            rep_step = m29.run_specialist("report_writer", task, bus, facts, installed)
+            result["steps"].append(rep_step)
+            bus.append(rep_step["bus_entry"])
+
+        if use_summarizer or use_report:
+            lang_style = m29.detect_language_style(task)
+            result["final_answer"] = m29.verify_and_synthesize(task, result["steps"], lang_style, installed)
+
+        result["success"] = True
+        return self._send_json(200, result)
+
+    def log_message(self, format: str, *args) -> None:
+        return
+
+
+def main() -> None:
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+    server = ThreadingHTTPServer((HOST, PORT), MarauderHandler)
+    print(f"MARAUDER — made by admiralerror----REDSOFTWARETEAM-LTD running on http://{HOST}:{PORT}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping Web UI...")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,210 @@
+version: 1
+default_tag: latest
+
+groups:
+  core_agents:
+    description: "Основни 20 специализирани защитни агента + общи/базови модели"
+    models:
+      - id: 1
+        model: cyber-core:latest
+        role: coordinator
+        title: Главен координатор / general triage
+        tier: primary
+        fallback: [marauder-llm:latest, aku-v4.2:latest, qwen2.5:7b]
+
+      - id: 2
+        model: recon-master:latest
+        role: recon
+        title: OSINT, разузнаване, Nmap/Amass планиране
+        tier: primary
+        summarizer: kraken-x9:latest
+        fallback: [net-shield:latest, packet-eye:latest, marauder-llm:latest]
+
+      - id: 3
+        model: net-shield:latest
+        role: network
+        title: Firewall, VPN, VLAN конфигурации
+        tier: primary
+        fallback: [packet-eye:latest, recon-master:latest, marauder-llm:latest]
+
+      - id: 4
+        model: packet-eye:latest
+        role: packet
+        title: Wireshark/tcpdump филтри, анализ на трафик
+        tier: primary
+        fallback: [net-shield:latest, log-hunter:latest, marauder-llm:latest]
+
+      - id: 5
+        model: web-warden:latest
+        role: web
+        title: OWASP Top 10, WAF правила
+        tier: primary
+        summarizer: dark-mega:latest
+        fallback: [api-armor:latest, code-auditor:latest, marauder-llm:latest]
+
+      - id: 6
+        model: linux-fortress:latest
+        role: linux
+        title: Linux hardening (SSH, Fail2ban, AppArmor)
+        tier: primary
+        fallback: [docker-guard:latest, net-shield:latest, marauder-llm:latest]
+
+      - id: 7
+        model: log-hunter:latest
+        role: logs
+        title: SOC анализ, лог парсване, IoC
+        tier: primary
+        fallback: [ir-commander:latest, cyber-core:latest, marauder-llm:latest]
+
+      - id: 8
+        model: malware-lab:latest
+        role: malware
+        title: Статичен анализ на malware/скриптове
+        tier: primary
+        fallback: [forensic-trace:latest, yara-smith:latest, marauder-llm:latest]
+
+      - id: 9
+        model: rev-eng:latest
+        role: reverse
+        title: Reverse engineering, asm, декомпилация
+        tier: primary
+        fallback: [malware-lab:latest, code-auditor:latest, marauder-llm:latest]
+
+      - id: 10
+        model: code-auditor:latest
+        role: code
+        title: Code review за сигурност (Python/C/PHP/JS/Go)
+        tier: primary
+        fallback: [marauder-coder:latest, code-forge:latest, qwen2.5:7b]
+
+      - id: 11
+        model: docker-guard:latest
+        role: docker
+        title: Container/K8s сигурност
+        tier: primary
+        fallback: [linux-fortress:latest, code-auditor:latest, marauder-llm:latest]
+
+      - id: 12
+        model: wifi-sentinel:latest
+        role: wifi
+        title: 802.11, WPA2/3, Bluetooth
+        tier: primary
+        fallback: [net-shield:latest, packet-eye:latest, marauder-llm:latest]
+
+      - id: 13
+        model: crypto-vault:latest
+        role: crypto
+        title: OpenSSL/GPG/TLS, хеширане
+        tier: primary
+        fallback: [code-auditor:latest, qwen2.5:7b, marauder-llm:latest]
+
+      - id: 14
+        model: forensic-trace:latest
+        role: forensic
+        title: DFIR — RAM/disk дъмпове, Volatility
+        tier: primary
+        fallback: [log-hunter:latest, ir-commander:latest, marauder-llm:latest]
+
+      - id: 15
+        model: ad-defender:latest
+        role: defense
+        title: Windows AD/Kerberos защита
+        tier: primary
+        fallback: [web-warden:latest, api-armor:latest, marauder-llm:latest]
+
+      - id: 16
+        model: api-armor:latest
+        role: api
+        title: REST/GraphQL/JWT/OAuth одит
+        tier: primary
+        summarizer: dark-mega:latest
+        fallback: [web-warden:latest, code-auditor:latest, marauder-llm:latest]
+
+      - id: 17
+        model: db-vault:latest
+        role: database
+        title: PostgreSQL/MySQL/Mongo/Redis сигурност
+        tier: primary
+        fallback: [api-armor:latest, code-auditor:latest, marauder-llm:latest]
+
+      - id: 18
+        model: yara-smith:latest
+        role: yara
+        title: YARA/Sigma/Suricata правила
+        tier: primary
+        fallback: [malware-lab:latest, sec-scripter:latest, marauder-llm:latest]
+
+      - id: 19
+        model: ir-commander:latest
+        role: incident
+        title: Incident response координация, доклади
+        tier: primary
+        report_writer: aku-v4.2:latest
+        fallback: [marauder-error:latest, cyber-core:latest, marauder-llm:latest]
+
+      - id: 20
+        model: sec-scripter:latest
+        role: automation
+        title: Python/Bash автоматизация
+        tier: primary
+        fallback: [code-forge:latest, marauder-coder:latest, marauder-llm:latest]
+
+      - id: 21
+        model: marauder-error:latest
+        role: general_chat
+        title: Общ технически асистент (fallback за chat)
+        tier: utility
+        fallback: [marauder-llm:latest, qwen2.5:7b]
+
+      - id: 22
+        model: qwen2.5:7b
+        role: raw_baseline
+        title: Базов модел — сурови тестове без persona
+        tier: baseline
+        raw_mode: true
+        fallback: [marauder-llm:latest]
+
+  lightweight_group_b:
+    description: "Група Б (2.0 GB) — специализирани помощни, summarizer и fallback модели"
+    vram_budget_gb: 2.0
+    models:
+      - model: code-forge:latest
+        role: code_writer
+        title: Писане на код (само текст, без изпълнение)
+        execution_allowed: false
+
+      - model: marauder-coder:latest
+        role: code_reviewer_secondary
+        title: Code review / втори reviewer
+        execution_allowed: false
+
+      - model: aku-v4.2:latest
+        role: report_writer
+        title: Report writer — сглобява финални доклади
+
+      - model: kraken-x9:latest
+        role: recon_summarizer
+        title: Lightweight summarizer за recon tool-изходи
+        max_input_chars: 12000
+
+      - model: dark-mega:latest
+        role: webscan_summarizer
+        title: Lightweight summarizer за web-scan изходи
+        max_input_chars: 12000
+
+      - model: marauder-llm:latest
+        role: global_fallback
+        title: Глобален fallback, ако конкретен модел липсва
+
+  excluded:
+    description: "Модели извън обхвата на ARTEX Security"
+    models:
+      - model: btc-expert:latest
+        reason: Извън security scope — остави настрана, освен ако имаш отделна употреба
+        enabled: false
+
+global_fallback:
+  - marauder-llm:latest
+  - marauder-error:latest
+  - aku-v4.2:latest
+  - qwen2.5:7b

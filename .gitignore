@@ -1,0 +1,28 @@
+# Python & virtual environments
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Large model weights & archives (GitHub 100MB limit)
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.tar.gz
+*.zip
+MODEL/
+
+# Local runtime state & databases
+*.db
+*.sqlite
+*.sqlite3
+memory/chat_history.jsonl
+artex/assets/uploads/*
+!artex/assets/uploads/.gitkeep
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.env

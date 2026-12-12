@@ -1,0 +1,180 @@
+{
+  "total_agents": 29,
+  "pipeline_size": 50,
+  "agents": {
+    "recon-lead": {
+      "id": 1,
+      "path": "/root/marauder_lab/artex/agents/recon-lead/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "subdomain-scout": {
+      "id": 2,
+      "path": "/root/marauder_lab/artex/agents/subdomain-scout/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "dns-mapper": {
+      "id": 3,
+      "path": "/root/marauder_lab/artex/agents/dns-mapper/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "surface-prober": {
+      "id": 4,
+      "path": "/root/marauder_lab/artex/agents/surface-prober/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "web-auditor": {
+      "id": 5,
+      "path": "/root/marauder_lab/artex/agents/web-auditor/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "fuzz-specialist": {
+      "id": 6,
+      "path": "/root/marauder_lab/artex/agents/fuzz-specialist/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "tls-inspector": {
+      "id": 7,
+      "path": "/root/marauder_lab/artex/agents/tls-inspector/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "cms-checker": {
+      "id": 8,
+      "path": "/root/marauder_lab/artex/agents/cms-checker/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "api-guard": {
+      "id": 9,
+      "path": "/root/marauder_lab/artex/agents/api-guard/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "packet-analyst": {
+      "id": 10,
+      "path": "/root/marauder_lab/artex/agents/packet-analyst/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "telemetry-watcher": {
+      "id": 11,
+      "path": "/root/marauder_lab/artex/agents/telemetry-watcher/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "ids-sentinel": {
+      "id": 12,
+      "path": "/root/marauder_lab/artex/agents/ids-sentinel/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "malware-scanner": {
+      "id": 13,
+      "path": "/root/marauder_lab/artex/agents/malware-scanner/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "yara-hunter": {
+      "id": 14,
+      "path": "/root/marauder_lab/artex/agents/yara-hunter/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "memory-forensic": {
+      "id": 15,
+      "path": "/root/marauder_lab/artex/agents/memory-forensic/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "disk-forensic": {
+      "id": 16,
+      "path": "/root/marauder_lab/artex/agents/disk-forensic/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "carving-unit": {
+      "id": 17,
+      "path": "/root/marauder_lab/artex/agents/carving-unit/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "firmware-analyst": {
+      "id": 18,
+      "path": "/root/marauder_lab/artex/agents/firmware-analyst/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "reverse-engineer": {
+      "id": 19,
+      "path": "/root/marauder_lab/artex/agents/reverse-engineer/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "mobile-reverser": {
+      "id": 20,
+      "path": "/root/marauder_lab/artex/agents/mobile-reverser/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "debugger-core": {
+      "id": 21,
+      "path": "/root/marauder_lab/artex/agents/debugger-core/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "code-forge": {
+      "id": 22,
+      "path": "/root/marauder_lab/artex/agents/code-forge/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "secret-watcher": {
+      "id": 23,
+      "path": "/root/marauder_lab/artex/agents/secret-watcher/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "container-shield": {
+      "id": 24,
+      "path": "/root/marauder_lab/artex/agents/container-shield/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "linux-hardener": {
+      "id": 25,
+      "path": "/root/marauder_lab/artex/agents/linux-hardener/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "auth-auditor": {
+      "id": 26,
+      "path": "/root/marauder_lab/artex/agents/auth-auditor/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "verifier-core": {
+      "id": 27,
+      "path": "/root/marauder_lab/artex/agents/verifier-core/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "report-writer": {
+      "id": 28,
+      "path": "/root/marauder_lab/artex/agents/report-writer/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    },
+    "marauder-brain": {
+      "id": 29,
+      "path": "/root/marauder_lab/artex/agents/marauder-brain/toolkit.json",
+      "toolkit_size": 50,
+      "installed_in_kit": 9
+    }
+  }
+}

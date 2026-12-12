@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-12T06:41:01.418052+00:00",
+  "installed_count": 9,
+  "path_executables_count": 2195,
+  "tools": [
+    {
+      "name": "gobuster",
+      "path": "/usr/bin/gobuster",
+      "category": "web",
+      "purpose": "Откриване на налични уеб ресурси в собствена среда",
+      "requires_confirmation_for_active": true,
+      "version": "gobuster version 3.8.2"
+    },
+    {
+      "name": "nikto",
+      "path": "/usr/bin/nikto",
+      "category": "web",
+      "purpose": "Базов одит на конфигурация на уеб сървър",
+      "requires_confirmation_for_active": true,
+      "version": "-config+            Use this config file"
+    },
+    {
+      "name": "nmap",
+      "path": "/usr/bin/nmap",
+      "category": "network",
+      "purpose": "Откриване на хостове, портове и услуги в разрешена мрежа",
+      "requires_confirmation_for_active": true,
+      "version": "Nmap version 7.98 ( https://nmap.org )"
+    },
+    {
+      "name": "objdump",
+      "path": "/usr/bin/objdump",
+      "category": "forensics",
+      "purpose": "Преглед на секции и дисасемблиране на обектни файлове",
+      "requires_confirmation_for_active": false,
+      "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+    },
+    {
+      "name": "readelf",
+      "path": "/usr/bin/readelf",
+      "category": "forensics",
+      "purpose": "Анализ на ELF структури и заглавия",
+      "requires_confirmation_for_active": false,
+      "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+    },
+    {
+      "name": "strings",
+      "path": "/usr/bin/strings",
+      "category": "forensics",
+      "purpose": "Извличане на текстови низове от бинарни файлове",
+      "requires_confirmation_for_active": false,
+      "version": "GNU strings (GNU Binutils for Ubuntu) 2.46"
+    },
+    {
+      "name": "tcpdump",
+      "path": "/usr/bin/tcpdump",
+      "category": "network",
+      "purpose": "Заснемане на мрежови пакети в собствена мрежа",
+      "requires_confirmation_for_active": true,
+      "version": "tcpdump version 4.99.6"
+    },
+    {
+      "name": "tshark",
+      "path": "/usr/bin/tshark",
+      "category": "network",
+      "purpose": "CLI анализ на мрежов трафик и пакети",
+      "requires_confirmation_for_active": false,
+      "version": "TShark (Wireshark) 4.6.4."
+    },
+    {
+      "name": "whatweb",
+      "path": "/usr/bin/whatweb",
+      "category": "web",
+      "purpose": "Идентификация на уеб технологии в разрешена среда",
+      "requires_confirmation_for_active": true,
+      "version": "/usr/bin/whatweb:257:in `require_relative': cannot load such file -- /usr/bin/lib/messages (LoadError)"
+    }
+  ]
+}

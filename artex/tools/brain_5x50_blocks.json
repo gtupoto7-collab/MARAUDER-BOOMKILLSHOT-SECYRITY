@@ -1,0 +1,2269 @@
+{
+  "agent": "marauder-brain",
+  "blocks_count": 5,
+  "tools_per_block": 50,
+  "total_extra_tools": 250,
+  "installed_extra_tools": 47,
+  "blocks": {
+    "blok_1_recon_osint": [
+      {
+        "index_in_block": 1,
+        "name": "sublist3r",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Tarsene na poddomeyni ot publichni iztochnitsi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 2,
+        "name": "knockpy",
+        "block": "blok_1_recon_osint",
+        "role_bg": "DNS proverka na poddomeyni v zadaden obhvat",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 3,
+        "name": "altdns",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Generirane i proverka na alternativi na poddomeyni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 4,
+        "name": "shuffledns",
+        "block": "blok_1_recon_osint",
+        "role_bg": "DNS resolyutsiya i proverka na poddomeyni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 5,
+        "name": "puredns",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Barza i chista DNS validatsiya na poddomeyni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 6,
+        "name": "dnsx-pro",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Dopalnitelna DNS diagnostika i zapisi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 7,
+        "name": "gauplus",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Sabirane na istoricheski URL-ta ot arhivi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 8,
+        "name": "waybackurls",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Izvlichane na arhivirani URL adresi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 9,
+        "name": "hakrawler",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Barz obhod na vrazki i patishta v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 10,
+        "name": "gospider",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Ueb crawler za izsledvane na struktura v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 11,
+        "name": "meg",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Izprashtane na podbrani HTTP zayavki kam spisak ot tseli",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 12,
+        "name": "unfurl",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Razchlenyavane i analiz na URL komponenti i parametri",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 13,
+        "name": "qsreplace",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Promyana na query parametri pri testvane v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 14,
+        "name": "anew",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Dobavyane samo na novi redove kam rezultati/spisatsi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 15,
+        "name": "gf",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Filtrirane na izlodi po zadadeni shabloni za analiz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 16,
+        "name": "uro",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Normalizirane i pochistvane na povtaryashti se URL-ta",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 17,
+        "name": "dmitry",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Bazova informatsiya za domen, whois i mrezhovi danni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 18,
+        "name": "maltego-ce",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Vizualno svarzvane na publichni OSINT vrazki",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 19,
+        "name": "recon-ng",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Modulna ramka za strukturirano OSINT razuznavane",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 20,
+        "name": "spiderfoot",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Avtomatizirano sabirane na publichni OSINT danni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 21,
+        "name": "theharvester",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Sabirane na publichni e-maili, hostove i domeni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 22,
+        "name": "sherlock",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Proverka za publichno prisastvie na potrebitelsko ime",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 23,
+        "name": "maigret",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Razshireno tarsene na profili po username v publichni saytove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 24,
+        "name": "holehe",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Proverka za registratsiya po e-mail v publichni uslugi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 25,
+        "name": "metagoofil",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Izvlichane na metadanni ot publichni dokumenti",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 26,
+        "name": "foca",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Analiz na metadanni v dokumenti v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 27,
+        "name": "crtsh-query",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Spravka v Certificate Transparency zapisi za domeni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 28,
+        "name": "whois",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Spravka za registratsionni danni na domen ili IP",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 29,
+        "name": "dig",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Detaylni DNS zayavki i diagnostika na imenni sarvari",
+        "installed": true,
+        "path": "/usr/bin/dig",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 30,
+        "name": "host",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Barza DNS rezolyutsiya na ime ili IP adres",
+        "installed": true,
+        "path": "/usr/bin/host",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 31,
+        "name": "nslookup",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Interaktivna i komandna DNS proverka",
+        "installed": true,
+        "path": "/usr/bin/nslookup",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 32,
+        "name": "traceroute",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Prosledyavane na mrezhoviya pat do tselta",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 33,
+        "name": "mtr",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Kombiniрана mrezhova diagnostika s traceroute i ping",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 34,
+        "name": "arp-scan",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Otkrivane na aktivni hostove v lokalna mrezha (LAN)",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 35,
+        "name": "netdiscover",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Pasivno i aktivno otkrivane na hostove v lokalna mrezha",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 36,
+        "name": "fping",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Barza ICMP proverka za nalichie na hostove v obhvata",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 37,
+        "name": "hping3",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Mrezhovi paketi i testove na protokoli v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 38,
+        "name": "ike-scan",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Diagnostika na IPsec/IKE VPN shlyuzove v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 39,
+        "name": "onesixtyone",
+        "block": "blok_1_recon_osint",
+        "role_bg": "SNMP proverka na publikuvani obekti v sobstvena mrezha",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 40,
+        "name": "snmpwalk",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Izvlichane na SNMP darvo ot upravlyavano ustroystvo",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 41,
+        "name": "ldapsearch",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Zayavki i diagnostika kam LDAP direktoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 42,
+        "name": "smbclient",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Rabota i proverka na spodelenni SMB resursi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 43,
+        "name": "rpcclient",
+        "block": "blok_1_recon_osint",
+        "role_bg": "RPC diagnostika kam otdalechen host v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 44,
+        "name": "enum4linux-ng",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Izvlichane na bazova SMB/Windows informatsiya v obhvata",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 45,
+        "name": "nbtscan",
+        "block": "blok_1_recon_osint",
+        "role_bg": "NetBIOS skanirane v lokalna mrezha",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 46,
+        "name": "rdp-sec-check",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Proverka na nastroystkite za sigurnost na RDP usluga",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 47,
+        "name": "ssh-audit",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Odit na shifri, algoritmi i nastroystki na SSH sarvar",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 48,
+        "name": "ctest-tls",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Proverka na sertifikatni verigi i protokoli",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 49,
+        "name": "curl",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Direktni HTTP/HTTPS zayavki i proverka na zaglavki",
+        "installed": true,
+        "path": "/usr/bin/curl",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 50,
+        "name": "wget",
+        "block": "blok_1_recon_osint",
+        "role_bg": "Izteglyane i proverka na resursi po HTTP/HTTPS/FTP",
+        "installed": true,
+        "path": "/usr/bin/wget",
+        "requires_scope_confirmation": false
+      }
+    ],
+    "blok_2_web_api_tls": [
+      {
+        "index_in_block": 1,
+        "name": "arjun",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Otkrivane na skriti HTTP parametri v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 2,
+        "name": "paramspider",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Izvlichane na potentsialni URL parametri ot arhivi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 3,
+        "name": "dalfox",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Analiz i proverka za XSS slabosti v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 4,
+        "name": "katana",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Ueb crawling i kartografirane na krayni tochki",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 5,
+        "name": "jaeles",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Avtomatizirani shabloni za ueb proverki v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 6,
+        "name": "httpx-toolkit",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Proverka na HTTP uslugi, status kodove i zaglavki",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 7,
+        "name": "wfuzz-pro",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "HTTP fuzzing na parametri i formi v razreshen obhvat",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 8,
+        "name": "dirsearch",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Otkrivane na faylove i direktorii na ueb sarvar",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 9,
+        "name": "mitmproxy",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Proksi za analiz i modifikatsiya na HTTP/S trafik",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 10,
+        "name": "mitmdump",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Komandnoreedov zapis i filtrirane na HTTP/S trafik",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 11,
+        "name": "sqlmap-api",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Upravlenie na SQLMap sesiyni proverki v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 12,
+        "name": "commix",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Proverka za command injection v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 13,
+        "name": "xsser",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Avtomatizirana proverka na XSS stsenarii v razreshen scope",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 14,
+        "name": "skipfish",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Ueb skener za kartografirane na struktura i resursi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 15,
+        "name": "arachni-cli",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Analiz na ueb prilozheniya v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 16,
+        "name": "wafw00f",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Razpoznavane na Web Application Firewall (WAF)",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 17,
+        "name": "whatwaf",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Identifikatsiya na zashtitni ueb filtri i nastroystki",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 18,
+        "name": "subjack",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Proverka za neaktivni poddomeyni / dangling DNS zapisi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 19,
+        "name": "takeover",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Diagnostika na potentsialni subdomain takeover sluchai",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 20,
+        "name": "jwt-tool",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Analiz i proverka na JSON Web Token (JWT) struktura",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 21,
+        "name": "graphql-cop",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Odit na konfiguratsiya na GraphQL krayni tochki",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 22,
+        "name": "postman-cli",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Izpalnenie na kolekcii ot API testove v sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 23,
+        "name": "newman",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Avtomatizirano puskatne na API testove ot konzola",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 24,
+        "name": "insomnia-cli",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "API zayavki i diagnostika na REST/GraphQL uslugi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 25,
+        "name": "curl-impersonate",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "HTTP zayavki s TLS/browser otpechatak za testove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 26,
+        "name": "httprobe",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Barza proverka koi hostove otgoveryat na HTTP i HTTPS",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 27,
+        "name": "gowitness",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Pravene na skriynshoti na ueb stranitsi v razreshen obhvat",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 28,
+        "name": "aquatone",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Vizualen pregled na otkriti ueb resursi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 29,
+        "name": "eyewitness",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Zasnemane i doklad za ueb krayni tochki",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 30,
+        "name": "cipherscan",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Proverka na poddarzhani TLS shifri na sarvar",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 31,
+        "name": "tlsx",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Barza TLS diagnostika i analiza na sertifikati",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 32,
+        "name": "openssl",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Kriptografski operatsii, sertifikati i TLS testove",
+        "installed": true,
+        "path": "/usr/bin/openssl",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 33,
+        "name": "cfssl",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Upravlenie i proverka na TLS sertifikati i PKI",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 34,
+        "name": "step-cli",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Diagnostika na X.509 sertifikati i klyuchove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 35,
+        "name": "jq",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Filtrirane i transformirane na JSON otgovori ot API",
+        "installed": true,
+        "path": "/usr/bin/jq",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 36,
+        "name": "yq",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Obrabotka i validatsiya na YAML konfiguratsii",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 37,
+        "name": "fx",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Interaktiven pregled na JSON danni v terminala",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 38,
+        "name": "httpie",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Chetim CLI klient za HTTP i REST API testove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 39,
+        "name": "grpcurl",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Zayavki i diagnostika kam gRPC uslugi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 40,
+        "name": "websocat",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "CLI klient za WebSocket vraski i testove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 41,
+        "name": "socat",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Mrezhov releen i tunelen instrument za laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 42,
+        "name": "ncat",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Mrezhovi vraski, banneri i diagnostika na portove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 43,
+        "name": "telnet-client",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Bazova tekstova proverka na TCP portove i protokoli",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 44,
+        "name": "proxychains4",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Nasochvane na komandi prez proksi veriga v laboratoriya",
+        "installed": true,
+        "path": "/usr/bin/proxychains4",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 45,
+        "name": "torsocks",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Nasochvane na lokalni komandi prez Tor v testova sreda",
+        "installed": true,
+        "path": "/usr/bin/torsocks",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 46,
+        "name": "stunnel",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "TLS obvivka za mrezhovi uslugi v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 47,
+        "name": "ngrok",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Vremenen tunel za testvane na lokalni uebhooks v razrabotka",
+        "installed": true,
+        "path": "/snap/bin/ngrok",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 48,
+        "name": "cloudflared",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Tunel i diagnostika na Cloudflare vraski",
+        "installed": true,
+        "path": "/usr/local/bin/cloudflared",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 49,
+        "name": "caddy",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Barz ueb sarvar i reversno proksi za lokalni testove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 50,
+        "name": "nginx-lint",
+        "block": "blok_2_web_api_tls",
+        "role_bg": "Proverka na sintaksis i nastroystki na Nginx konfiguratsii",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      }
+    ],
+    "blok_3_network_wireless_rf": [
+      {
+        "index_in_block": 1,
+        "name": "aircrack-ng",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Analiz na bezhichni 802.11 klyuchove v sobstvena laboratoriya",
+        "installed": true,
+        "path": "/usr/bin/aircrack-ng",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 2,
+        "name": "airmon-ng",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Upravlenie na rezhim na bezhichen interfeis v laboratoriya",
+        "installed": true,
+        "path": "/usr/sbin/airmon-ng",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 3,
+        "name": "airodump-ng",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Sabirane na 802.11 mrezhova telemetriya v sobstvena sreda",
+        "installed": true,
+        "path": "/usr/sbin/airodump-ng",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 4,
+        "name": "aireplay-ng",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Laboratorni testove na bezhichen kanal s izrichno razreshenie",
+        "installed": true,
+        "path": "/usr/sbin/aireplay-ng",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 5,
+        "name": "kismet",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Detektsiya i monitoring na bezhichni/RF mrezhi v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 6,
+        "name": "wifite",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Avtomatiziran bezhichen audit v sobstvena testova laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 7,
+        "name": "bettercap",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Mrezhov i bezhichen analizator v sobstvena laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 8,
+        "name": "hcxdumptool",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Sabirane na PMKID/handshake danni v sobstvena laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 9,
+        "name": "hcxpcapngtool",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Konvertirane i analiz na bezhichni capture faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 10,
+        "name": "mdk4",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Laboratoren test na 802.11 protokoli v izolirana sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 11,
+        "name": "wash",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Proverka za WPS aktivnost v sobstvena bezhichna laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 12,
+        "name": "reaver",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Laboratorna WPS proverka samo varhu sobstveno ustroystvo",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 13,
+        "name": "bully",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Laboratorna WPS diagnostika varhu sobstveno ustroystvo",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 14,
+        "name": "pixiewps",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Analiz na WPS parametri v sobstvena laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 15,
+        "name": "rtl_sdr",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Priemane i analiz na radio-chestotni signali s RTL-SDR",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 16,
+        "name": "rtl_433",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Dekodirane na 433MHz/ISM signali ot sobstveni datchitsi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 17,
+        "name": "rtl_fm",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "FM demodulatsiya i zapis na radiosignali v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 18,
+        "name": "rtl_power",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Skanirane na spekatr s RTL-SDR v sobstvena laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 19,
+        "name": "hackrf_info",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Diagnostika na HackRF harduer v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 20,
+        "name": "hackrf_transfer",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Priemane/predavane s HackRF samo v ekranirana laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 21,
+        "name": "ubertooth-util",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Diagnostika na Ubertooth Bluetooth harduer v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 22,
+        "name": "ubertooth-rx",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Priemane na 2.4GHz/BLE signali v sobstvena laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 23,
+        "name": "bluetoothctl",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Upravlenie i diagnostika na lokalni Bluetooth ustroystva",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 24,
+        "name": "hciconfig",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Konfiguratsiya na lokalni HCI Bluetooth adapteri",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 25,
+        "name": "hcitool",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Skanirane i diagnostika na lokalni Bluetooth ustroystva",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 26,
+        "name": "btscanner",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Analiz na Bluetooth ustroystva v sobstvena laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 27,
+        "name": "rfkill",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Upravlenie na RF/Wi-Fi/Bluetooth blokirovki na ustroystvoto",
+        "installed": true,
+        "path": "/usr/sbin/rfkill",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 28,
+        "name": "iw",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Moderen CLI instrument za nastroystka i status na Wi-Fi",
+        "installed": true,
+        "path": "/usr/sbin/iw",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 29,
+        "name": "iwconfig",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Bazova diagnostika na bezhichni mrezhovi interfeisi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 30,
+        "name": "ethtool",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Diagnostika na kabelovi mrezhovi karti, skorost i link",
+        "installed": true,
+        "path": "/usr/sbin/ethtool",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 31,
+        "name": "iproute2",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Upravlenie na IP adresi, marshruti, interfeisi i netns",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 32,
+        "name": "ss",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Barza statistika za aktivni mrezhovi soketi i portove",
+        "installed": true,
+        "path": "/usr/bin/ss",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 33,
+        "name": "lsof",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Spisak na otvoreni faylove i mrezhovi soketi po protses",
+        "installed": true,
+        "path": "/usr/bin/lsof",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 34,
+        "name": "arp",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Pregled i upravlenie na lokalnata ARP tablitza",
+        "installed": true,
+        "path": "/usr/sbin/arp",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 35,
+        "name": "iftop",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Sledene na mrezhov trafik po interfeis v realno vreme",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 36,
+        "name": "nethogs",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Razpredelenie na mrezhoviya trafik po protsesi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 37,
+        "name": "vnstat",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Istoricheska statistika za mrezhov trafik po interfeis",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 38,
+        "name": "iperf3",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Testvane na mrezhova propuskatelnost mejdu dva lab hosta",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 39,
+        "name": "bandwhich",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Vizualizatsiya na mrezhoviya trafik po protses i port",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 40,
+        "name": "ngrep",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Tarsene po shablon v mrezhovi paketi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 41,
+        "name": "ettercap",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Mrezhov analizator za sobstveni laboratorni testove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 42,
+        "name": "dsniff-suite",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Komplekt za mrezhov analiz v sobstvena testova mrezha",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 43,
+        "name": "tcpreplay",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Povtorno puskatne na PCAP trafik v testova laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": true
+      },
+      {
+        "index_in_block": 44,
+        "name": "tcprewrite",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Redaktirane na zaglavki v PCAP faylove za testove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 45,
+        "name": "capinfos",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Statistika i informatsiya za capture faylove",
+        "installed": true,
+        "path": "/usr/bin/capinfos",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 46,
+        "name": "editcap",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Ryazane i konvertirane na PCAP/PCAPNG faylove",
+        "installed": true,
+        "path": "/usr/bin/editcap",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 47,
+        "name": "mergecap",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Obedinyavane na nyakolko capture fayla v edin",
+        "installed": true,
+        "path": "/usr/bin/mergecap",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 48,
+        "name": "reordercap",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Podrezhdane na paketi po vreme v capture fayl",
+        "installed": true,
+        "path": "/usr/bin/reordercap",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 49,
+        "name": "dronescan",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "Laboratoren monitoring na bezhichni/RF signali v obhvata",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 50,
+        "name": "gqrx",
+        "block": "blok_3_network_wireless_rf",
+        "role_bg": "SDR spektralen analizator i priemnik za laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      }
+    ],
+    "blok_4_forensics_reverse": [
+      {
+        "index_in_block": 1,
+        "name": "bulk_extractor",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Izvlichane na e-maili, URL-ta i artefakti ot obrazi/danni",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 2,
+        "name": "scalpel",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Izvlichane na faylove po konfiguratsionni pravila ot obraz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 3,
+        "name": "fls",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Izbroqvane na faylove i iztriti zapisi v faylova sistema",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 4,
+        "name": "mmls",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Pokazvane na partition layout v diskovi obrazi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 5,
+        "name": "tsk_recover",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Vazstanovyavane na faylove ot diskov obraz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 6,
+        "name": "icat",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Izvlichane na sadarzhanieto na fayl po inode nomer",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 7,
+        "name": "istat",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Detaylna informatsiya za konkreten inode",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 8,
+        "name": "fsstat",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Statistika i struktura na faylova sistema v obraz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 9,
+        "name": "img_stat",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Informatsiya za format i parametri na diskov obraz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 10,
+        "name": "ewfverify",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Proverka na tselostta na E01/EWF forensic obraz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 11,
+        "name": "ewfexport",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Eksportirane na EWF forensic obraz v raw format",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 12,
+        "name": "dcfldd",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Forensic kopirane na diskove/obrazi s hash validatsiya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 13,
+        "name": "ddrescue",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Vazstanovyavane na danni ot uvredeni nositeli v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 14,
+        "name": "photorec",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Vazstanovyavane na faylove po faylova struktura ot nositel",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 15,
+        "name": "testdisk",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Vazstanovyavane na zagubeni partyshani i boot sektori",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 16,
+        "name": "vol3",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Volatility 3 za analiz na memory dump v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 17,
+        "name": "lime-forensics",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Sabirane na damp ot pametta na Linux v laboratoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 18,
+        "name": "avml",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Sabirane na memory dump na Linux za forenzen analiz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 19,
+        "name": "strings",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Izvlichane na chetimi tekstovi nizove ot binarni faylove",
+        "installed": true,
+        "path": "/usr/bin/strings",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 20,
+        "name": "readelf",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Analiz na ELF zaglavki, sektsii i simvoli",
+        "installed": true,
+        "path": "/usr/bin/readelf",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 21,
+        "name": "objdump",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Disasemblirane i pregled na sektsii v binarni faylove",
+        "installed": true,
+        "path": "/usr/bin/objdump",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 22,
+        "name": "nm",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Izvezhdane na simvoli ot obektni i binarni faylove",
+        "installed": true,
+        "path": "/usr/bin/nm",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 23,
+        "name": "size",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Razmeri na sektsiite (.text, .data, .bss) v binaren fayl",
+        "installed": true,
+        "path": "/usr/bin/size",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 24,
+        "name": "hexdump",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Shestnadesetichno i ASCII predstavyane na binarni danni",
+        "installed": true,
+        "path": "/usr/bin/hexdump",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 25,
+        "name": "xxd",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Shestnadesetichen damp i obratna konvertatsiya na faylove",
+        "installed": true,
+        "path": "/usr/bin/xxd",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 26,
+        "name": "strace",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Prosledyavane na system calls pri izpalnenie na protses",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 27,
+        "name": "ltrace",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Prosledyavane na library calls pri izpalnenie na protses",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 28,
+        "name": "cutter",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Grafichen analizator za radare2 / rizin",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 29,
+        "name": "rizin",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Open-source ramka za reverse engineering i analiz na binari",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 30,
+        "name": "edb-debugger",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Grafichen debager za Linux binarni faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 31,
+        "name": "gef-gdb",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Razshirenie za GDB pri analiz na pamet i registri",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 32,
+        "name": "pwndbg",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "GDB plug-in za podroben analiz na protses i pamet",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 33,
+        "name": "ropgadget",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Tarsene na ROP gadget-i pri analiz na binarni faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 34,
+        "name": "checksec",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Proverka na zashtitni flags (ASLR, NX, PIE, RELRO) na binaren fayl",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 35,
+        "name": "patchelf",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Promyana na ELF interpreter/rpath v testova sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 36,
+        "name": "upx",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Kompresirane i dekompresirane na UPX-pakirani binarni faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 37,
+        "name": "dex2jar",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Konvertirane na Android DEX v JAR za analiz na kod",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 38,
+        "name": "cfr",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Java dekompilator za analiz na .class/.jar faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 39,
+        "name": "procyon",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Java dekompilator za izsledvane na bytecode",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 40,
+        "name": "smali",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Asembler/disasembler za Android Dalvik bytecode",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 41,
+        "name": "baksmali",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Disasemblirane na Android DEX faylove do smali",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 42,
+        "name": "apksigner",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Proverka i podpisvane na Android APK paketi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 43,
+        "name": "zipalign",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Podravnyavane na resursi v Android APK paket",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 44,
+        "name": "yara-x",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Moderna realizatsiya na YARA pravila za klasifikatsiya na faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 45,
+        "name": "peframe",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Statichen analiz na Windows PE faylove v izolirana sreda",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 46,
+        "name": "pev",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Komplekt ot CLI instrumenti za analiz na PE zaglavki i sektsii",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 47,
+        "name": "ssdeep",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Fuzzy hashing za sravnyavane na podobni faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 48,
+        "name": "tlsh",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Trend Micro Locality Sensitive Hash za podobnost na faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 49,
+        "name": "file",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Opredelyane na tipa na fayla po magichni bytes i struktura",
+        "installed": true,
+        "path": "/usr/bin/file",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 50,
+        "name": "mediainfo",
+        "block": "blok_4_forensics_reverse",
+        "role_bg": "Podrobni metadanni i kodesi za audio/video faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      }
+    ],
+    "blok_5_code_containers_defense": [
+      {
+        "index_in_block": 1,
+        "name": "bandit",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Statichen analiz za sigurnost na Python izhoden kod",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 2,
+        "name": "trufflehog",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Tarsene na sekreti, klyuchove i tokeni v kod i git istoriya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 3,
+        "name": "grype",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Skanirane na konteynerni obrazi i faylovi sistemi za CVE",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 4,
+        "name": "syft",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Generirane na SBOM (spisak s komponenti i zavisimosti)",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 5,
+        "name": "checkov",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Statichen analiz na Infrastructure-as-Code (Terraform, YAML, K8s)",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 6,
+        "name": "terrascan",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Proverka na IaC konfiguratsii za politiki i sigurnost",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 7,
+        "name": "kics",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Otkrivane na slabosti v IaC, Docker i Kubernetes manifesti",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 8,
+        "name": "hadolint",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Linter i proverka na Dockerfile za dobri praktiki i sigurnost",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 9,
+        "name": "docker-bench",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Proverka na nastroystkite na Docker host po benchmark",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 10,
+        "name": "dive",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Analiz na sloevete i razmera na Docker konteyneren obraz",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 11,
+        "name": "skopeo",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Inspektsiya i kopirane na konteynerni obrazi mejdu registri",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 12,
+        "name": "cosign",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Podpisvane i proverka na podpisi na konteynerni obrazi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 13,
+        "name": "falco",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Runtime detektsiya na anomalii v Linux i konteyneri",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 14,
+        "name": "auditd",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Linux kernel auditing za faylovi, protsesi i system calls",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 15,
+        "name": "ausearch",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Tarsene i filtrirane na zapisi ot Linux auditd logove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 16,
+        "name": "aureport",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Generirane na otcheti ot Linux auditd zapisi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 17,
+        "name": "aide",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Kontrol na tselostta na faylovata sistema (file integrity)",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 18,
+        "name": "rkhunter",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Proverka na sistemata za izvestni rootkit indikatori",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 19,
+        "name": "chkrootkit",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Bazova proverka za rootkit sledi na Linux host",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 20,
+        "name": "fail2ban-client",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Avtomatizirana zashtita pri povtaryashti se neuspeshni opiti",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 21,
+        "name": "ufw",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Upravlenie na prost firewall na Linux host",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 22,
+        "name": "nftables",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Moderen mrezhov filtir i firewall v Linux kernel",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 23,
+        "name": "iptables",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Upravlenie na mrezhovi pravila i verigi v Linux",
+        "installed": true,
+        "path": "/usr/sbin/iptables",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 24,
+        "name": "sysctl",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Pregled i nastroystka na kernel parametri po vreme na rabota",
+        "installed": true,
+        "path": "/usr/sbin/sysctl",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 25,
+        "name": "journalctl",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Pregled i filtrirane na systemd zurnali i logove",
+        "installed": true,
+        "path": "/usr/bin/journalctl",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 26,
+        "name": "logrotate",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Upravlenie i rotirane na sistemni log faylove",
+        "installed": true,
+        "path": "/usr/sbin/logrotate",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 27,
+        "name": "ps aux",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Pregled na aktivnite protsesi i natovarvaneto im",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 28,
+        "name": "top",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Dinamichen monitoring na protsesi, CPU i pamet",
+        "installed": true,
+        "path": "/usr/bin/top",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 29,
+        "name": "htop",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Interaktiven pregled na sistemni resursi i protsesi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 30,
+        "name": "vmstat",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Statistika za virtualna pamet, protsesi i I/O",
+        "installed": true,
+        "path": "/usr/bin/vmstat",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 31,
+        "name": "iostat",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Statistika za natovarvane na diskove i I/O operatsii",
+        "installed": true,
+        "path": "/usr/bin/iostat",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 32,
+        "name": "df -h",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Svobodno i zaeto diskovo prostranstvo po faylovi sistemi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 33,
+        "name": "du -sh",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Razmer na direktorii i faylove na diska",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 34,
+        "name": "findmnt",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Darvo na montiranite faylovi sistemi",
+        "installed": true,
+        "path": "/usr/bin/findmnt",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 35,
+        "name": "lsblk",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Spisak na blokovi ustroystva i partyshani",
+        "installed": true,
+        "path": "/usr/bin/lsblk",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 36,
+        "name": "uname -a",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Informatsiya za kernel, arhitektura i OS",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 37,
+        "name": "id",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Tekusht potrebitel, UID/GID i grupi v sistemata",
+        "installed": true,
+        "path": "/usr/bin/id",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 38,
+        "name": "sudo -l",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Proverka na razreshenite sudo pravila za tekushtiya potrebitel",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 39,
+        "name": "crontab -l",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Pregled na planiranite cron zadachi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 40,
+        "name": "systemctl",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Upravlenie i status na sistemni uslugi (systemd)",
+        "installed": true,
+        "path": "/usr/bin/systemctl",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 41,
+        "name": "service",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Upravlenie i status na sistemni servizi",
+        "installed": true,
+        "path": "/usr/sbin/service",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 42,
+        "name": "git-secrets",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Proverka na repozitorii za sluchayno dobaveni klyuchove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 43,
+        "name": "detect-secrets",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Otkrivane na potentsialni sekreti v proekti",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 44,
+        "name": "shellcheck",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Statichen analiz na bash/sh skriptove za greshki",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 45,
+        "name": "shfmt",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Formatirane i proverka na stil na shell skriptove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 46,
+        "name": "yamllint",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Validatsiya i stilova proverka na YAML faylove",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 47,
+        "name": "jsonlint",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Validatsiya na JSON faylove i strukturi",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 48,
+        "name": "sqlite3",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "Zaqvki i analiz na lokalni SQLite bazi danni",
+        "installed": true,
+        "path": "/usr/bin/sqlite3",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 49,
+        "name": "psql",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "CLI klient i diagnostika za PostgreSQL bazi danni",
+        "installed": true,
+        "path": "/usr/bin/psql",
+        "requires_scope_confirmation": false
+      },
+      {
+        "index_in_block": 50,
+        "name": "redis-cli",
+        "block": "blok_5_code_containers_defense",
+        "role_bg": "CLI klient i diagnostika za Redis instantsiya",
+        "installed": false,
+        "path": "",
+        "requires_scope_confirmation": false
+      }
+    ]
+  }
+}

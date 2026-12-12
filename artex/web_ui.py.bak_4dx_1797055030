@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""
+MARAUDER — made by admiralerror----REDSOFTWARETEAM-LTD // Movie Poster + AI Command Center върху /assets/dark.webp
+"""
+
+import base64
+import json
+import os
+import re
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+ARTEX_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = ARTEX_DIR / "assets"
+UPLOADS_DIR = ASSETS_DIR / "uploads"
+
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+import artex.marauder29 as m29  # noqa: E402
+
+HOST = os.environ.get("MARAUDER_UI_HOST", "127.0.0.1")
+PORT = int(os.environ.get("MARAUDER_UI_PORT", "8090"))
+
+AGENT_CATALOG_29 = {
+    "cyber_core": ("Общ анализ", "Общ технически и security анализ."),
+    "api_armor": ("API сигурност", "API endpoints, автентикация, валидация и rate limiting."),
+    "forensic_trace": ("Криминалистика", "Запазване и анализ на дигитални артефакти."),
+    "web_warden": ("Web сигурност", "Уеб приложения, сесии, хедъри и защити."),
+    "yara_smith": ("YARA правила", "Детекционни правила и индикатори."),
+    "kraken_x9": ("Deep Hunt", "Корелация на сигнали и аналитични сценарии."),
+    "recon_master": ("Разузнаване", "Разрешена проверка и разузнаване."),
+    "net_shield": ("Мрежова защита", "Firewall, сегментация и устойчивост."),
+    "packet_eye": ("Пакети", "Мрежови потоци, протоколи и аномалии."),
+    "linux_fortress": ("Linux", "Права, услуги, systemd, логове и hardening."),
+    "log_hunter": ("Логове", "Търсене на индикатори и времеви корелации."),
+    "malware_lab": ("Malware анализ", "Безопасен анализ на подозрителни артефакти."),
+    "rev_eng": ("Reverse eng", "Бинарни структури и статичен/динамичен анализ."),
+    "code_auditor": ("Одит на код", "Проверка на код за логически грешки и уязвимости."),
+    "docker_guard": ("Docker", "Контейнери, образи, volumes и изолация."),
+    "wifi_sentinel": ("Wi-Fi защита", "Безжични конфигурации и защити."),
+    "crypto_vault": ("Криптография", "Алгоритми, ключове и тайни."),
+    "ad_defender": ("Active Directory", "Привилегии, групи и директорийни политики."),
+    "db_vault": ("Database", "Права, заявки, криптиране и бекъпи."),
+    "ir_commander": ("Incident response", "Овладяване, възстановяване и разследване."),
+    "sec_scripter": ("Автоматизация", "Скриптове на Bash/Python с обработка на грешки."),
+    "code_forge": ("Генериране на код", "Създаване на код и архитектура."),
+    "marauder_coder": ("Програмиране", "Инженерно програмиране и интеграции."),
+    "legal_compliance": ("Правна рамка", "Регулаторни граници и отговорност."),
+    "summarizer_agent": ("Обобщения", "Кратко обобщение на ключовите изводи."),
+    "report_writer": ("Доклади", "Структурирани технически отчети."),
+    "threat_intel": ("Threat Intel", "Резервен анализатор за заплахи."),
+    "planner_prime": ("Планиране", "Резервен модел за планове и задачи."),
+    "patch_guard": ("Пачове", "Резервен специалист за актуализации и hardening."),
+}
+
+for _k, (_fn, _desc) in AGENT_CATALOG_29.items():
+    if _k not in m29.AGENTS:
+        m29.AGENTS[_k] = {
+            "model": "marauder-boomkillshot-ai:latest",
+            "fallback": ["cyber-core:latest", "marauder-error:latest", "qwen2.5:7b"],
+            "description": f"{_fn} — {_desc}",
+            "role": _desc,
+        }
+
+HTML_PAGE = """<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store, max-age=0" />
+  <title>BG ONLY</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #000;
+      background-image: url('/assets/dark.webp');
+      background-size: 100% 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    @media (max-width: 768px) {
+      html, body {
+        background-attachment: scroll;
+        background-position: center center;
+        background-size: 100% 100%;
+      }
+    }
+  </style>
+</head>
+<body></body>
+</html>""".replace(
+    "__AGENTS_JSON__",
+    json.dumps(
+        {k: {"fn": v[0], "desc": v[1]} for k, v in AGENT_CATALOG_29.items()},
+        ensure_ascii=False,
+    ),
+)
+
+
+class MarauderHandler(BaseHTTPRequestHandler):
+    def _send_html(self, html: str, status: int = 200) -> None:
+        raw = html.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _send_json(self, status: int, payload: dict) -> None:
+        raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        path_only = parsed.path
+
+        if path_only in ("/", "/index.html"):
+            return self._send_html(HTML_PAGE)
+
+        if path_only in ("/assets/official.webp", "/assets/dark.webp"):
+            try:
+                official = ASSETS_DIR / "official.jpg"
+                fallback = (ASSETS_DIR / "official.webp" if (ASSETS_DIR / "official.webp").is_file() else ASSETS_DIR / "dark.webp")
+                if official.is_file():
+                    img = official
+                    mime = "image/jpeg"
+                else:
+                    img = fallback
+                    mime = "image/webp"
+                body = img.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", mime)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            except Exception as err:
+                return self._send_json(404, {"success": False, "error": str(err)})
+
+        if path_only.startswith("/assets/uploads/"):
+            rel_name = os.path.basename(path_only)
+            target = (UPLOADS_DIR / rel_name).resolve()
+            if UPLOADS_DIR.resolve() not in target.parents or not target.is_file():
+                return self._send_json(404, {"success": False, "error": "File not found"})
+            ext = target.suffix.lower()
+            mime_map = {
+                ".png": "image/png",
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".webp": "image/webp",
+                ".gif": "image/gif",
+                ".mp4": "video/mp4",
+                ".webm": "video/webm",
+                ".mov": "video/quicktime",
+            }
+            ctype = mime_map.get(ext, "application/octet-stream")
+            body = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path_only == "/api/status":
+            installed = m29.list_ollama_models()
+            resolved_brain = m29.resolve_brain_model(installed)
+            return self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "ollama_host": m29.OLLAMA_HOST,
+                    "master_brain": m29.MASTER_BRAIN,
+                    "resolved_brain": resolved_brain,
+                    "installed_models": installed,
+                    "agents": list(AGENT_CATALOG_29.keys()),
+                    "profiles": list(m29.PROFILES.keys()),
+                    "facts_count": len(m29.load_facts()),
+                },
+            )
+
+        return self._send_json(404, {"success": False, "error": "Not found"})
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+
+        try:
+            content_len = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(content_len) if content_len > 0 else b"{}"
+            data = json.loads(raw_body.decode("utf-8"))
+        except Exception as exc:
+            return self._send_json(400, {"success": False, "error": f"Invalid JSON: {exc}"})
+
+        if parsed.path == "/api/upload":
+            data_url = str(data.get("data_url") or "")
+            orig_name = str(data.get("filename") or "upload.bin")
+            match = re.match(r"^data:([a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+);base64,(.+)$", data_url, re.DOTALL)
+            if not match:
+                return self._send_json(400, {"success": False, "error": "Invalid media data_url"})
+
+            mime = match.group(1).lower()
+            b64_payload = match.group(2)
+            ext_map = {
+                "image/png": ".png",
+                "image/jpeg": ".jpg",
+                "image/jpg": ".jpg",
+                "image/webp": ".webp",
+                "image/gif": ".gif",
+                "video/mp4": ".mp4",
+                "video/webm": ".webm",
+                "video/quicktime": ".mov",
+            }
+            ext = ext_map.get(mime, Path(orig_name).suffix.lower() or ".bin")
+            if ext not in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".mov"}:
+                return self._send_json(400, {"success": False, "error": "Unsupported media type"})
+
+            try:
+                media_bytes = base64.b64decode(b64_payload, validate=True)
+            except Exception as exc:
+                return self._send_json(400, {"success": False, "error": f"Base64 decode failed: {exc}"})
+
+            if len(media_bytes) > 50 * 1024 * 1024:
+                return self._send_json(400, {"success": False, "error": "File too large (max 50 MB)"})
+
+            UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+            safe_stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", Path(orig_name).stem)[:32] or "media"
+            fname = f"{int(time.time() * 1000)}_{safe_stem}{ext}"
+            out_path = UPLOADS_DIR / fname
+            out_path.write_bytes(media_bytes)
+            return self._send_json(200, {"success": True, "url": f"/assets/uploads/{fname}"})
+
+        if parsed.path != "/api/mission":
+            return self._send_json(404, {"success": False, "error": "Not found"})
+
+        task = str(data.get("task") or "").strip()
+        if not task:
+            return self._send_json(400, {"success": False, "error": "Missing 'task'"})
+
+        profile = data.get("profile") or None
+        explicit_agent = data.get("agent") or None
+        use_summarizer = bool(data.get("use_summarizer", False))
+        use_report = bool(data.get("use_report", False))
+
+        result = m29.execute_mission(task=task, explicit_agent=explicit_agent, profile=profile)
+        installed = m29.list_ollama_models()
+        facts = m29.load_facts()
+        bus = [s["bus_entry"] for s in result.get("steps", [])]
+
+        if use_summarizer:
+            sum_step = m29.run_specialist("summarizer_agent", task, bus, facts, installed)
+            result["steps"].append(sum_step)
+            bus.append(sum_step["bus_entry"])
+
+        if use_report:
+            rep_step = m29.run_specialist("report_writer", task, bus, facts, installed)
+            result["steps"].append(rep_step)
+            bus.append(rep_step["bus_entry"])
+
+        if use_summarizer or use_report:
+            lang_style = m29.detect_language_style(task)
+            result["final_answer"] = m29.verify_and_synthesize(task, result["steps"], lang_style, installed)
+
+        result["success"] = True
+        return self._send_json(200, result)
+
+    def log_message(self, format: str, *args) -> None:
+        return
+
+
+def main() -> None:
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+    server = ThreadingHTTPServer((HOST, PORT), MarauderHandler)
+    print(f"MARAUDER — made by admiralerror----REDSOFTWARETEAM-LTD running on http://{HOST}:{PORT}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping Web UI...")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

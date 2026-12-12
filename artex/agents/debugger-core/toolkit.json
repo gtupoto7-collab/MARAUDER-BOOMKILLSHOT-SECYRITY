@@ -1,0 +1,763 @@
+{
+  "id": 21,
+  "agent": "debugger-core",
+  "language": "bg",
+  "toolkit_size": 50,
+  "installed_in_kit": 9,
+  "tools": [
+    {
+      "slot": 1,
+      "name": "nmap",
+      "domain": "network",
+      "role": "мрежово/service discovery",
+      "installed": true,
+      "path": "/usr/bin/nmap",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Открива хостове, портове и версии на услуги; винаги уточнявай целевия обхват и нивото на сканиране.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 2,
+      "name": "masscan",
+      "domain": "network",
+      "role": "бързо откриване на портове",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Бързо открива отворени портове; използвай само при изричен scope и нисък rate в лаборатория.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 3,
+      "name": "rustscan",
+      "domain": "network",
+      "role": "бърз порт scan преди Nmap",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Бърз първичен порт скан преди по-детайлен анализ; подава списъка с портове към следващия агент.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 4,
+      "name": "amass",
+      "domain": "recon",
+      "role": "asset/subdomain discovery",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Картографира поддомейни и външни активи; пази резултатите структурирани за последваща проверка.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 5,
+      "name": "subfinder",
+      "domain": "recon",
+      "role": "subdomain enumeration",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Бързо събира поддомейни; подходящ за ранно разузнаване в разрешен обхват.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 6,
+      "name": "assetfinder",
+      "domain": "recon",
+      "role": "откриване на assets",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Намира свързани домейни и поддомейни за разширяване на картата на активите.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 7,
+      "name": "dnsrecon",
+      "domain": "recon",
+      "role": "DNS enumeration",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Проверява DNS записи и зони; помага за откриване на MX, TXT, A/AAAA и поддомейни.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 8,
+      "name": "dnsenum",
+      "domain": "recon",
+      "role": "DNS информация",
+      "installed": true,
+      "path": "/usr/bin/dnsenum",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Извлича базова DNS информация и сървъри за имена.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 9,
+      "name": "fierce",
+      "domain": "recon",
+      "role": "DNS/network reconnaissance",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Прави DNS/мрежово разузнаване в зададен домейн/мрежа.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 10,
+      "name": "whatweb",
+      "domain": "web",
+      "role": "web technology fingerprinting",
+      "installed": true,
+      "path": "/usr/bin/whatweb",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Разпознава уеб сървъри, CMS, рамки и технологии по отговора.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 11,
+      "name": "httpx",
+      "domain": "web",
+      "role": "HTTP endpoint probing",
+      "installed": true,
+      "path": "/usr/local/bin/httpx",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Проверява кои HTTP/HTTPS адреси са живи, статусите и заглавията им.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 12,
+      "name": "gobuster",
+      "domain": "web",
+      "role": "content/directory discovery",
+      "installed": true,
+      "path": "/usr/bin/gobuster",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Търси налични директории и пътища в собствена/разрешена тестова среда.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 13,
+      "name": "ffuf",
+      "domain": "web",
+      "role": "web fuzzing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Гъвкав HTTP fuzzing инструмент за параметри и пътища само в разрешен scope.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 14,
+      "name": "feroxbuster",
+      "domain": "web",
+      "role": "content discovery",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Рекурсивно откриване на уеб ресурси с контрол на дълбочината и заявките.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 15,
+      "name": "nikto",
+      "domain": "web",
+      "role": "web-server assessment",
+      "installed": true,
+      "path": "/usr/bin/nikto",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Базов одит на конфигурация на уеб сървър за чести рискове и остарели компоненти.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 16,
+      "name": "nuclei",
+      "domain": "web",
+      "role": "template-based vulnerability checks",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Стартира шаблони за известни уязвимости и мисконфигурации с подбран таг/тежест.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 17,
+      "name": "wpscan",
+      "domain": "web",
+      "role": "WordPress assessment",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Проверява WordPress инсталации за теми, плъгини и конфигурации в разрешена среда.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 18,
+      "name": "wapiti",
+      "domain": "web",
+      "role": "web vulnerability testing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Автоматизирано тестване на уеб приложения за чести уязвимости в тестова среда.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 19,
+      "name": "sqlmap",
+      "domain": "web",
+      "role": "SQL injection assessment",
+      "installed": true,
+      "path": "/usr/bin/sqlmap",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Тества за SQL injection само при изрично разрешение и цел в обхвата.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 20,
+      "name": "burpsuite",
+      "domain": "web",
+      "role": "web application testing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Ръчен и полуавтоматичен анализ на HTTP/S трафик и уеб заявки.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 21,
+      "name": "zaproxy",
+      "domain": "web",
+      "role": "web security testing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Сканиране и анализ на уеб приложения в контролирана среда.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 22,
+      "name": "sslscan",
+      "domain": "web",
+      "role": "TLS configuration inspection",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Проверява поддържани TLS протоколи и шифри на услуга.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 23,
+      "name": "sslyze",
+      "domain": "web",
+      "role": "TLS analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Детайлен анализ на TLS конфигурация, сертификати и слаби настройки.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 24,
+      "name": "testssl",
+      "domain": "web",
+      "role": "TLS/security configuration testing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Пълна диагностика на TLS/SSL настройки и сигурност на криптирането.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 25,
+      "name": "searchsploit",
+      "domain": "vulnerability",
+      "role": "локално търсене в Exploit Database за справки",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Търси справочна информация и референции в локалната Exploit Database за известни версии/уязвимости.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 26,
+      "name": "tcpdump",
+      "domain": "network",
+      "role": "packet capture",
+      "installed": true,
+      "path": "/usr/bin/tcpdump",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Записва мрежови пакети за анализ; винаги слагай филтър и лимит на обема.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 27,
+      "name": "wireshark",
+      "domain": "network",
+      "role": "packet analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Визуален разбор на мрежови пакети и протоколи при разследване на трафик.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 28,
+      "name": "tshark",
+      "domain": "network",
+      "role": "CLI packet analysis",
+      "installed": true,
+      "path": "/usr/bin/tshark",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Командноредов анализ на PCAP файлове и трафик с филтри.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 29,
+      "name": "scapy",
+      "domain": "network",
+      "role": "packet construction/analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Изграждане и анализ на пакети на ниво протоколи в тестова/лабораторна среда.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 30,
+      "name": "zeek",
+      "domain": "network",
+      "role": "network telemetry/analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Генерира структурирани логове и мрежова телеметрия (HTTP, DNS, SSL, conn).",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 31,
+      "name": "suricata",
+      "domain": "network",
+      "role": "network IDS/IPS",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "IDS/IPS правила и аларми за откриване на подозрителен трафик.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 32,
+      "name": "yara",
+      "domain": "malware",
+      "role": "malware/file pattern detection",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Открива и класифицира файлове по зададени сигнатури и правила.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 33,
+      "name": "clamav",
+      "domain": "malware",
+      "role": "malware scanning",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Сканира файлове и директории за известни зловредни сигнатури.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 34,
+      "name": "binwalk",
+      "domain": "forensics",
+      "role": "firmware/file analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Анализира бинарни образи и фърмуер за вградени файлови системи и секции.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 35,
+      "name": "exiftool",
+      "domain": "forensics",
+      "role": "metadata extraction",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Извлича метаданни от изображения, документи и медийни файлове.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 36,
+      "name": "volatility",
+      "domain": "forensics",
+      "role": "memory forensics",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Forensic анализ на memory dump за процеси, връзки и артефакти в паметта.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 37,
+      "name": "autopsy",
+      "domain": "forensics",
+      "role": "digital forensics",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Дигитална криминалистика и анализ на дискови образи и таймлайн.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 38,
+      "name": "sleuthkit",
+      "domain": "forensics",
+      "role": "filesystem forensics",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Анализ на партишъни и файлови системи (fls, mmls, tsk_recover).",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 39,
+      "name": "foremost",
+      "domain": "forensics",
+      "role": "file carving",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Възстановява файлове от образи/данни по заглавия и краища (file carving).",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 40,
+      "name": "ghidra",
+      "domain": "reverse",
+      "role": "reverse engineering",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Декомпилиране и статичен reverse engineering на бинарни файлове.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 41,
+      "name": "radare2",
+      "domain": "reverse",
+      "role": "binary analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Анализ, дисасемблиране и изследване на бинарни файлове от конзола.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 42,
+      "name": "gdb",
+      "domain": "reverse",
+      "role": "debugging",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Дебъгване на изпълними файлове, брейкпойнти и проверка на регистри/стек.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 43,
+      "name": "jadx",
+      "domain": "reverse",
+      "role": "Android reverse engineering",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Декомпилиране на APK/DEX файлове към четим Java/Android код за анализ.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 44,
+      "name": "apktool",
+      "domain": "reverse",
+      "role": "Android package analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Разглобяване и преглед на ресурси и манифест на Android пакети.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 45,
+      "name": "semgrep",
+      "domain": "code",
+      "role": "source-code security analysis",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Статичен анализ на изходен код за опасни шаблони и грешки.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 46,
+      "name": "gitleaks",
+      "domain": "code",
+      "role": "secret detection",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Търси случайно оставени пароли, ключове и токени в код и git история.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 47,
+      "name": "trivy",
+      "domain": "containers",
+      "role": "container/dependency scanning",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Сканира контейнерни образи, файлови системи и зависимости за уязвимости.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 48,
+      "name": "lynis",
+      "domain": "system",
+      "role": "Linux security auditing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": false,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Одитира Linux система за сигурност, настройки и препоръки за затягане.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": false
+      }
+    },
+    {
+      "slot": 49,
+      "name": "hashcat",
+      "domain": "audit",
+      "role": "authorized password/hash auditing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Одит на хешове само върху собствени/разрешени данни с подходящ режим.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    },
+    {
+      "slot": 50,
+      "name": "john",
+      "domain": "audit",
+      "role": "authorized password/hash auditing",
+      "installed": false,
+      "path": "",
+      "requires_scope_confirmation": true,
+      "training": {
+        "trained": true,
+        "playbook_bg": "Одит на паролни хешове върху разрешени тестови данни.",
+        "handoff_format": "json_bg",
+        "requires_scope_check": true
+      }
+    }
+  ],
+  "verifier": "enabled",
+  "memory_namespace": "agent_debugger-core",
+  "trained_on_all_50_tools": true,
+  "all_50_tools_trained": true
+}

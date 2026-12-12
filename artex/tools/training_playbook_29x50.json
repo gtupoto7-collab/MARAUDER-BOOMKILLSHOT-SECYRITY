@@ -1,0 +1,152 @@
+{
+  "status": "trained_all_29_agents_x_50_tools",
+  "trained_agents": 29,
+  "tools_per_agent": 50,
+  "playbook": {
+    "api-guard": {
+      "id": 9,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "auth-auditor": {
+      "id": 26,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "carving-unit": {
+      "id": 17,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "cms-checker": {
+      "id": 8,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "code-forge": {
+      "id": 22,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "container-shield": {
+      "id": 24,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "debugger-core": {
+      "id": 21,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "disk-forensic": {
+      "id": 16,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "dns-mapper": {
+      "id": 3,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "firmware-analyst": {
+      "id": 18,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "fuzz-specialist": {
+      "id": 6,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "ids-sentinel": {
+      "id": 12,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "linux-hardener": {
+      "id": 25,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "malware-scanner": {
+      "id": 13,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "marauder-brain": {
+      "id": 29,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "memory-forensic": {
+      "id": 15,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "mobile-reverser": {
+      "id": 20,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "packet-analyst": {
+      "id": 10,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "recon-lead": {
+      "id": 1,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "report-writer": {
+      "id": 28,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "reverse-engineer": {
+      "id": 19,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "secret-watcher": {
+      "id": 23,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "subdomain-scout": {
+      "id": 2,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "surface-prober": {
+      "id": 4,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "telemetry-watcher": {
+      "id": 11,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "tls-inspector": {
+      "id": 7,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "verifier-core": {
+      "id": 27,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "web-auditor": {
+      "id": 5,
+      "trained_tools": 50,
+      "installed_tools": 9
+    },
+    "yara-hunter": {
+      "id": 14,
+      "trained_tools": 50,
+      "installed_tools": 9
+    }
+  }
+}

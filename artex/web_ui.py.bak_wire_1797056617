@@ -1,0 +1,806 @@
+#!/usr/bin/env python3
+"""
+MARAUDER — made by admiralerror----REDSOFTWARETEAM-LTD // Movie Poster + AI Command Center върху /assets/dark.webp
+"""
+
+import base64
+import json
+import os
+import re
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+ARTEX_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = ARTEX_DIR / "assets"
+UPLOADS_DIR = ASSETS_DIR / "uploads"
+
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+import artex.marauder29 as m29  # noqa: E402
+
+HOST = os.environ.get("MARAUDER_UI_HOST", "127.0.0.1")
+PORT = int(os.environ.get("MARAUDER_UI_PORT", "8090"))
+
+AGENT_CATALOG_29 = {
+    "cyber_core": ("Общ анализ", "Общ технически и security анализ."),
+    "api_armor": ("API сигурност", "API endpoints, автентикация, валидация и rate limiting."),
+    "forensic_trace": ("Криминалистика", "Запазване и анализ на дигитални артефакти."),
+    "web_warden": ("Web сигурност", "Уеб приложения, сесии, хедъри и защити."),
+    "yara_smith": ("YARA правила", "Детекционни правила и индикатори."),
+    "kraken_x9": ("Deep Hunt", "Корелация на сигнали и аналитични сценарии."),
+    "recon_master": ("Разузнаване", "Разрешена проверка и разузнаване."),
+    "net_shield": ("Мрежова защита", "Firewall, сегментация и устойчивост."),
+    "packet_eye": ("Пакети", "Мрежови потоци, протоколи и аномалии."),
+    "linux_fortress": ("Linux", "Права, услуги, systemd, логове и hardening."),
+    "log_hunter": ("Логове", "Търсене на индикатори и времеви корелации."),
+    "malware_lab": ("Malware анализ", "Безопасен анализ на подозрителни артефакти."),
+    "rev_eng": ("Reverse eng", "Бинарни структури и статичен/динамичен анализ."),
+    "code_auditor": ("Одит на код", "Проверка на код за логически грешки и уязвимости."),
+    "docker_guard": ("Docker", "Контейнери, образи, volumes и изолация."),
+    "wifi_sentinel": ("Wi-Fi защита", "Безжични конфигурации и защити."),
+    "crypto_vault": ("Криптография", "Алгоритми, ключове и тайни."),
+    "ad_defender": ("Active Directory", "Привилегии, групи и директорийни политики."),
+    "db_vault": ("Database", "Права, заявки, криптиране и бекъпи."),
+    "ir_commander": ("Incident response", "Овладяване, възстановяване и разследване."),
+    "sec_scripter": ("Автоматизация", "Скриптове на Bash/Python с обработка на грешки."),
+    "code_forge": ("Генериране на код", "Създаване на код и архитектура."),
+    "marauder_coder": ("Програмиране", "Инженерно програмиране и интеграции."),
+    "legal_compliance": ("Правна рамка", "Регулаторни граници и отговорност."),
+    "summarizer_agent": ("Обобщения", "Кратко обобщение на ключовите изводи."),
+    "report_writer": ("Доклади", "Структурирани технически отчети."),
+    "threat_intel": ("Threat Intel", "Резервен анализатор за заплахи."),
+    "planner_prime": ("Планиране", "Резервен модел за планове и задачи."),
+    "patch_guard": ("Пачове", "Резервен специалист за актуализации и hardening."),
+}
+
+for _k, (_fn, _desc) in AGENT_CATALOG_29.items():
+    if _k not in m29.AGENTS:
+        m29.AGENTS[_k] = {
+            "model": "marauder-boomkillshot-ai:latest",
+            "fallback": ["cyber-core:latest", "marauder-error:latest", "qwen2.5:7b"],
+            "description": f"{_fn} — {_desc}",
+            "role": _desc,
+        }
+
+HTML_PAGE = """<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store, max-age=0" />
+  <title>MARAUDER 4DX</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #030305;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      color: #f4f4f8;
+    }
+    .stage-4dx {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: -2.2%;
+      width: 104.4%;
+      height: 104.4%;
+      background-image: url('/assets/dark.webp');
+      background-size: 100% 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: contrast(1.13) saturate(1.2) brightness(1.03);
+      transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.015);
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      animation: breathe4dx 7s ease-in-out infinite alternate;
+      will-change: transform, filter;
+    }
+    .depth-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, transparent 48%, rgba(0, 0, 0, 0.45) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 25%, rgba(225, 20, 45, 0.09) 100%);
+      mix-blend-mode: screen;
+      animation: pulse4dx 4.5s ease-in-out infinite alternate;
+    }
+
+    /* ГОЛЯМ HUD ЧАТ ПО ДОЛНАТА РАМКА */
+    .hud-wrapper {
+      position: fixed;
+      left: 50%;
+      bottom: 1.6vh;
+      transform: translateX(-50%);
+      width: 74vw;
+      min-width: 680px;
+      max-width: 1260px;
+      height: 49vh;
+      min-height: 300px;
+      max-height: 470px;
+      z-index: 25;
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .chat-hud {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(10, 8, 14, 0.58) 0%, rgba(5, 5, 9, 0.85) 100%);
+      border: 1px solid rgba(255, 42, 68, 0.72);
+      box-shadow:
+        0 0 30px rgba(230, 18, 42, 0.36),
+        inset 0 0 24px rgba(255, 30, 55, 0.16);
+      backdrop-filter: blur(7px);
+      clip-path: polygon(
+        22px 0%, calc(100% - 22px) 0%,
+        100% 22px, 100% calc(100% - 14px),
+        calc(100% - 14px) 100%, 14px 100%,
+        0% calc(100% - 14px), 0% 22px
+      );
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .chat-hud.active-pulse {
+      border-color: rgba(255, 75, 95, 0.98);
+      box-shadow:
+        0 0 42px rgba(255, 25, 55, 0.62),
+        inset 0 0 30px rgba(255, 40, 65, 0.26);
+    }
+
+    .chat-log {
+      flex: 1;
+      padding: 16px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 1.5;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 45, 70, 0.65) transparent;
+    }
+    .chat-log::-webkit-scrollbar { width: 6px; }
+    .chat-log::-webkit-scrollbar-thumb {
+      background: rgba(255, 45, 70, 0.7);
+      border-radius: 4px;
+    }
+
+    .msg {
+      padding: 10px 15px;
+      max-width: 85%;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      animation: msgIn 0.16s ease-out;
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(195, 18, 42, 0.48), rgba(110, 12, 28, 0.56));
+      border: 1px solid rgba(255, 65, 88, 0.65);
+      border-radius: 11px 2px 11px 11px;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(16, 18, 28, 0.82), rgba(26, 16, 36, 0.76));
+      border: 1px solid rgba(155, 95, 255, 0.45);
+      border-left: 3px solid #ff2a44;
+      border-radius: 2px 11px 11px 11px;
+      color: #f0f1fa;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+    .cursor-blink::after {
+      content: '▌';
+      color: #ff2a44;
+      margin-left: 2px;
+      animation: blink 0.7s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .attach-badge {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 16px;
+      background: rgba(255, 35, 60, 0.18);
+      border-top: 1px solid rgba(255, 45, 70, 0.35);
+      font-size: 12.5px;
+      color: #ffb8c2;
+    }
+    .attach-badge.show { display: flex; }
+    .attach-remove {
+      background: none;
+      border: none;
+      color: #ff5c72;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0 4px;
+    }
+
+    /* ДОЛНО ПОЛЕ + САМО БУТОН RUN */
+    .chat-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(4, 4, 8, 0.88);
+      border-top: 1px solid rgba(255, 42, 68, 0.48);
+    }
+    .chat-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 45, 70, 0.42);
+      background: rgba(12, 12, 18, 0.92);
+      color: #fff;
+      font-size: 15.5px;
+      outline: none;
+    }
+    .chat-input::placeholder { color: rgba(220, 220, 235, 0.45); }
+    .chat-input:focus {
+      border-color: rgba(255, 55, 85, 0.95);
+      box-shadow: 0 0 14px rgba(255, 35, 60, 0.32);
+    }
+    .btn-run {
+      height: 44px;
+      padding: 0 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 75, 100, 0.92);
+      background: linear-gradient(180deg, rgba(225, 22, 46, 0.95), rgba(145, 10, 26, 0.98));
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      font-size: 14.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(225, 20, 42, 0.45);
+    }
+    .btn-run:hover {
+      background: linear-gradient(180deg, rgba(250, 32, 58, 1), rgba(175, 14, 34, 1));
+      box-shadow: 0 0 22px rgba(255, 35, 60, 0.72);
+    }
+
+    /* СТРАНИЧНИ БУТОНИ ВДЯСНО: MIC / CAM / FILE */
+    .side-dock {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 9px;
+      padding-bottom: 2px;
+    }
+    .side-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 45, 70, 0.62);
+      background: rgba(10, 10, 16, 0.82);
+      backdrop-filter: blur(6px);
+      color: #f4f4f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(220, 20, 40, 0.25);
+      transition: all 0.18s ease;
+    }
+    .side-btn span {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: rgba(255, 195, 205, 0.88);
+    }
+    .side-btn:hover {
+      border-color: rgba(255, 75, 100, 0.95);
+      background: rgba(190, 20, 42, 0.38);
+      box-shadow: 0 0 20px rgba(255, 35, 60, 0.55);
+      transform: translateY(-1px);
+    }
+    .side-btn.active {
+      border-color: #ff2a44;
+      background: rgba(220, 22, 46, 0.68);
+      box-shadow: 0 0 24px rgba(255, 35, 60, 0.85);
+    }
+
+    .cam-box {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 250px;
+      background: rgba(8, 8, 12, 0.92);
+      border: 1px solid rgba(255, 45, 70, 0.75);
+      border-radius: 10px;
+      padding: 8px;
+      z-index: 40;
+      box-shadow: 0 0 24px rgba(230, 20, 40, 0.45);
+    }
+    .cam-box.show { display: block; }
+    .cam-box video {
+      width: 100%;
+      border-radius: 6px;
+      background: #000;
+    }
+    .cam-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .cam-actions button {
+      flex: 1;
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 60, 85, 0.7);
+      background: rgba(200, 20, 40, 0.8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes breathe4dx {
+      0% { filter: contrast(1.10) saturate(1.16) brightness(1.02); }
+      50% { filter: contrast(1.17) saturate(1.25) brightness(1.06); }
+      100% { filter: contrast(1.12) saturate(1.19) brightness(1.03); }
+    }
+    @keyframes pulse4dx {
+      0% { opacity: 0.55; }
+      100% { opacity: 0.95; }
+    }
+
+    @media (max-width: 768px) {
+      .bg-layer { inset: 0; width: 100%; height: 100%; animation: none; transform: none; }
+      .depth-vignette { animation: none; }
+      .hud-wrapper {
+        width: 96vw;
+        min-width: unset;
+        height: 52vh;
+        bottom: 8px;
+      }
+      .chat-hud { clip-path: none; border-radius: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-4dx" id="stage">
+    <div class="bg-layer" id="bg"></div>
+    <div class="depth-vignette"></div>
+  </div>
+
+  <div class="hud-wrapper">
+    <div class="chat-hud" id="chatHud">
+      <div class="chat-log" id="chatLog"></div>
+      <div class="attach-badge" id="attachBadge">
+        <span id="attachName"></span>
+        <button type="button" class="attach-remove" id="attachRemove">✕</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Пиши команда тук..." autocomplete="off" />
+        <button class="btn-run" type="submit">RUN</button>
+      </form>
+    </div>
+
+    <div class="side-dock">
+      <button type="button" class="side-btn" id="btnMic" title="Микрофон">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <span>MIC</span>
+      </button>
+      <button type="button" class="side-btn" id="btnCam" title="Камера">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>CAM</span>
+      </button>
+      <button type="button" class="side-btn" id="btnFile" title="Прикачи файл">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <span>FILE</span>
+      </button>
+      <input type="file" id="fileInput" hidden />
+    </div>
+  </div>
+
+  <div class="cam-box" id="camBox">
+    <video id="camVideo" autoplay playsinline></video>
+    <div class="cam-actions">
+      <button type="button" id="camSnap">СНИМАЙ</button>
+      <button type="button" id="camClose">ЗАТВОРИ</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const bg = document.getElementById('bg');
+      if (bg && !window.matchMedia('(max-width: 768px)').matches) {
+        window.addEventListener('mousemove', function (e) {
+          const nx = (e.clientX / window.innerWidth) - 0.5;
+          const ny = (e.clientY / window.innerHeight) - 0.5;
+          bg.style.setProperty('--mx', (-nx * 16).toFixed(2) + 'px');
+          bg.style.setProperty('--my', (-ny * 12).toFixed(2) + 'px');
+          bg.style.setProperty('--rx', (-ny * 2.0).toFixed(2) + 'deg');
+          bg.style.setProperty('--ry', (nx * 2.5).toFixed(2) + 'deg');
+        }, { passive: true });
+      }
+
+      const hud = document.getElementById('chatHud');
+      const log = document.getElementById('chatLog');
+      const form = document.getElementById('chatForm');
+      const input = document.getElementById('chatInput');
+      const fileInput = document.getElementById('fileInput');
+      const attachBadge = document.getElementById('attachBadge');
+      const attachName = document.getElementById('attachName');
+      const attachRemove = document.getElementById('attachRemove');
+      let attachedFile = null;
+
+      function setAttachment(file) {
+        attachedFile = file;
+        if (file) {
+          attachName.textContent = '📎 ' + file.name;
+          attachBadge.classList.add('show');
+        } else {
+          attachName.textContent = '';
+          attachBadge.classList.remove('show');
+          fileInput.value = '';
+        }
+      }
+
+      document.getElementById('btnFile').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files[0]) setAttachment(fileInput.files[0]);
+      });
+      attachRemove.addEventListener('click', () => setAttachment(null));
+
+      const btnMic = document.getElementById('btnMic');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let rec = null;
+      if (SpeechRec) {
+        rec = new SpeechRec();
+        rec.lang = 'bg-BG';
+        rec.interimResults = false;
+        rec.onstart = () => btnMic.classList.add('active');
+        rec.onend = () => btnMic.classList.remove('active');
+        rec.onresult = (e) => {
+          const text = e.results[0][0].transcript;
+          input.value = (input.value ? input.value + ' ' : '') + text;
+          input.focus();
+        };
+      }
+      btnMic.addEventListener('click', () => {
+        if (!rec) {
+          addMsg('Браузърът не поддържа гласово разпознаване.', 'bot');
+          return;
+        }
+        try { rec.start(); } catch (_) {}
+      });
+
+      const btnCam = document.getElementById('btnCam');
+      const camBox = document.getElementById('camBox');
+      const camVideo = document.getElementById('camVideo');
+      let camStream = null;
+
+      function stopCam() {
+        if (camStream) {
+          camStream.getTracks().forEach(t => t.stop());
+          camStream = null;
+        }
+        camBox.classList.remove('show');
+        btnCam.classList.remove('active');
+      }
+
+      btnCam.addEventListener('click', async () => {
+        if (camStream) { stopCam(); return; }
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+          camVideo.srcObject = camStream;
+          camBox.classList.add('show');
+          btnCam.classList.add('active');
+        } catch (err) {
+          addMsg('Няма достъп до камерата: ' + err.message, 'bot');
+        }
+      });
+
+      document.getElementById('camClose').addEventListener('click', stopCam);
+      document.getElementById('camSnap').addEventListener('click', () => {
+        if (!camVideo.videoWidth) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = camVideo.videoWidth;
+        canvas.height = camVideo.videoHeight;
+        canvas.getContext('2d').drawImage(camVideo, 0, 0);
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const snapFile = new File([blob], 'camera_' + Date.now() + '.png', { type: 'image/png' });
+            setAttachment(snapFile);
+          }
+          stopCam();
+        }, 'image/png');
+      });
+
+      function addMsg(text, who) {
+        const div = document.createElement('div');
+        div.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+        return div;
+      }
+
+      async function typeOut(div, fullText) {
+        div.classList.add('cursor-blink');
+        div.textContent = '';
+        const step = fullText.length > 260 ? 4 : 2;
+        for (let i = 0; i < fullText.length; i += step) {
+          div.textContent += fullText.slice(i, i + step);
+          log.scrollTop = log.scrollHeight;
+          await new Promise(r => setTimeout(r, 12));
+        }
+        div.classList.remove('cursor-blink');
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const msg = input.value.trim();
+        if (!msg && !attachedFile) return;
+        const displayMsg = attachedFile ? (msg ? msg + '\n[📎 ' + attachedFile.name + ']' : '[📎 ' + attachedFile.name + ']') : msg;
+        addMsg(displayMsg, 'user');
+        const fileToSend = attachedFile;
+        input.value = '';
+        setAttachment(null);
+        hud.classList.add('active-pulse');
+        const botDiv = addMsg('', 'bot');
+        botDiv.classList.add('cursor-blink');
+
+        try {
+          let res;
+          if (fileToSend) {
+            const fd = new FormData();
+            fd.append('message', msg);
+            fd.append('prompt', msg);
+            fd.append('file', fileToSend);
+            res = await fetch('/api/chat', { method: 'POST', body: fd });
+          } else {
+            res = await fetch('/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ message: msg, prompt: msg })
+            });
+          }
+          const raw = await res.text();
+          let reply = raw;
+          try {
+            const data = JSON.parse(raw);
+            reply = data.reply || data.response || data.message || data.text || raw;
+          } catch (_) {}
+          await typeOut(botDiv, reply || 'Няма отговор.');
+        } catch (err) {
+          botDiv.classList.remove('cursor-blink');
+          botDiv.textContent = 'Грешка при връзка: ' + err.message;
+        } finally {
+          hud.classList.remove('active-pulse');
+          log.scrollTop = log.scrollHeight;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>""".replace(
+    "__AGENTS_JSON__",
+    json.dumps(
+        {k: {"fn": v[0], "desc": v[1]} for k, v in AGENT_CATALOG_29.items()},
+        ensure_ascii=False,
+    ),
+)
+
+
+class MarauderHandler(BaseHTTPRequestHandler):
+    def _send_html(self, html: str, status: int = 200) -> None:
+        raw = html.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _send_json(self, status: int, payload: dict) -> None:
+        raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        path_only = parsed.path
+
+        if path_only in ("/", "/index.html"):
+            return self._send_html(HTML_PAGE)
+
+        if path_only in ("/assets/official.webp", "/assets/dark.webp"):
+            try:
+                official = ASSETS_DIR / "official.jpg"
+                fallback = (ASSETS_DIR / "official.webp" if (ASSETS_DIR / "official.webp").is_file() else ASSETS_DIR / "dark.webp")
+                if official.is_file():
+                    img = official
+                    mime = "image/jpeg"
+                else:
+                    img = fallback
+                    mime = "image/webp"
+                body = img.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", mime)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            except Exception as err:
+                return self._send_json(404, {"success": False, "error": str(err)})
+
+        if path_only.startswith("/assets/uploads/"):
+            rel_name = os.path.basename(path_only)
+            target = (UPLOADS_DIR / rel_name).resolve()
+            if UPLOADS_DIR.resolve() not in target.parents or not target.is_file():
+                return self._send_json(404, {"success": False, "error": "File not found"})
+            ext = target.suffix.lower()
+            mime_map = {
+                ".png": "image/png",
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".webp": "image/webp",
+                ".gif": "image/gif",
+                ".mp4": "video/mp4",
+                ".webm": "video/webm",
+                ".mov": "video/quicktime",
+            }
+            ctype = mime_map.get(ext, "application/octet-stream")
+            body = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path_only == "/api/status":
+            installed = m29.list_ollama_models()
+            resolved_brain = m29.resolve_brain_model(installed)
+            return self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "ollama_host": m29.OLLAMA_HOST,
+                    "master_brain": m29.MASTER_BRAIN,
+                    "resolved_brain": resolved_brain,
+                    "installed_models": installed,
+                    "agents": list(AGENT_CATALOG_29.keys()),
+                    "profiles": list(m29.PROFILES.keys()),
+                    "facts_count": len(m29.load_facts()),
+                },
+            )
+
+        return self._send_json(404, {"success": False, "error": "Not found"})
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+
+        try:
+            content_len = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(content_len) if content_len > 0 else b"{}"
+            data = json.loads(raw_body.decode("utf-8"))
+        except Exception as exc:
+            return self._send_json(400, {"success": False, "error": f"Invalid JSON: {exc}"})
+
+        if parsed.path == "/api/upload":
+            data_url = str(data.get("data_url") or "")
+            orig_name = str(data.get("filename") or "upload.bin")
+            match = re.match(r"^data:([a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+);base64,(.+)$", data_url, re.DOTALL)
+            if not match:
+                return self._send_json(400, {"success": False, "error": "Invalid media data_url"})
+
+            mime = match.group(1).lower()
+            b64_payload = match.group(2)
+            ext_map = {
+                "image/png": ".png",
+                "image/jpeg": ".jpg",
+                "image/jpg": ".jpg",
+                "image/webp": ".webp",
+                "image/gif": ".gif",
+                "video/mp4": ".mp4",
+                "video/webm": ".webm",
+                "video/quicktime": ".mov",
+            }
+            ext = ext_map.get(mime, Path(orig_name).suffix.lower() or ".bin")
+            if ext not in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".mov"}:
+                return self._send_json(400, {"success": False, "error": "Unsupported media type"})
+
+            try:
+                media_bytes = base64.b64decode(b64_payload, validate=True)
+            except Exception as exc:
+                return self._send_json(400, {"success": False, "error": f"Base64 decode failed: {exc}"})
+
+            if len(media_bytes) > 50 * 1024 * 1024:
+                return self._send_json(400, {"success": False, "error": "File too large (max 50 MB)"})
+
+            UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+            safe_stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", Path(orig_name).stem)[:32] or "media"
+            fname = f"{int(time.time() * 1000)}_{safe_stem}{ext}"
+            out_path = UPLOADS_DIR / fname
+            out_path.write_bytes(media_bytes)
+            return self._send_json(200, {"success": True, "url": f"/assets/uploads/{fname}"})
+
+        if parsed.path != "/api/mission":
+            return self._send_json(404, {"success": False, "error": "Not found"})
+
+        task = str(data.get("task") or "").strip()
+        if not task:
+            return self._send_json(400, {"success": False, "error": "Missing 'task'"})
+
+        profile = data.get("profile") or None
+        explicit_agent = data.get("agent") or None
+        use_summarizer = bool(data.get("use_summarizer", False))
+        use_report = bool(data.get("use_report", False))
+
+        result = m29.execute_mission(task=task, explicit_agent=explicit_agent, profile=profile)
+        installed = m29.list_ollama_models()
+        facts = m29.load_facts()
+        bus = [s["bus_entry"] for s in result.get("steps", [])]
+
+        if use_summarizer:
+            sum_step = m29.run_specialist("summarizer_agent", task, bus, facts, installed)
+            result["steps"].append(sum_step)
+            bus.append(sum_step["bus_entry"])
+
+        if use_report:
+            rep_step = m29.run_specialist("report_writer", task, bus, facts, installed)
+            result["steps"].append(rep_step)
+            bus.append(rep_step["bus_entry"])
+
+        if use_summarizer or use_report:
+            lang_style = m29.detect_language_style(task)
+            result["final_answer"] = m29.verify_and_synthesize(task, result["steps"], lang_style, installed)
+
+        result["success"] = True
+        return self._send_json(200, result)
+
+    def log_message(self, format: str, *args) -> None:
+        return
+
+
+def main() -> None:
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+    server = ThreadingHTTPServer((HOST, PORT), MarauderHandler)
+    print(f"MARAUDER — made by admiralerror----REDSOFTWARETEAM-LTD running on http://{HOST}:{PORT}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping Web UI...")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,466 @@
+[
+  {
+    "name": "marauder-error:latest",
+    "size": 4683087811,
+    "modified": "2026-12-12T02:12:58.950660406+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "ir-commander:latest",
+    "size": 4683087279,
+    "modified": "2026-12-12T02:04:26.854857239+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "yara-smith:latest",
+    "size": 4683087257,
+    "modified": "2026-12-12T02:04:22.702858923+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "db-vault:latest",
+    "size": 4683087232,
+    "modified": "2026-12-12T02:04:15.858861551+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "api-armor:latest",
+    "size": 4683087174,
+    "modified": "2026-12-12T02:04:10.926863438+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "ad-defender:latest",
+    "size": 4683087200,
+    "modified": "2026-12-12T02:04:07.226864853+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "forensic-trace:latest",
+    "size": 4683087256,
+    "modified": "2026-12-12T02:04:00.282867505+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "wifi-sentinel:latest",
+    "size": 4683087213,
+    "modified": "2026-12-12T02:03:54.518869707+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "crypto-vault:latest",
+    "size": 4683087263,
+    "modified": "2026-12-12T02:03:48.742871915+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "docker-guard:latest",
+    "size": 4683087220,
+    "modified": "2026-12-12T02:03:35.862876836+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "sec-scripter:latest",
+    "size": 4683087263,
+    "modified": "2026-12-12T02:03:30.778878799+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "code-auditor:latest",
+    "size": 4683087246,
+    "modified": "2026-12-12T02:03:22.186882101+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "rev-eng:latest",
+    "size": 4683087194,
+    "modified": "2026-12-12T02:03:17.266883979+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "malware-lab:latest",
+    "size": 4683087317,
+    "modified": "2026-12-12T02:03:12.606885761+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "log-hunter:latest",
+    "size": 4683087258,
+    "modified": "2026-12-12T02:03:08.48288739+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "linux-fortress:latest",
+    "size": 4683087195,
+    "modified": "2026-12-12T02:03:03.774889305+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "web-warden:latest",
+    "size": 4683087187,
+    "modified": "2026-12-12T02:02:58.670891425+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "packet-eye:latest",
+    "size": 4683087289,
+    "modified": "2026-12-12T02:02:54.842893025+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "net-shield:latest",
+    "size": 4683087267,
+    "modified": "2026-12-12T02:02:35.542900139+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "recon-master:latest",
+    "size": 4683087384,
+    "modified": "2026-12-12T02:02:30.346901617+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "cyber-core:latest",
+    "size": 4683087364,
+    "modified": "2026-12-12T02:02:25.55490329+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "qwen2.5:7b",
+    "size": 4683087332,
+    "modified": "2026-12-11T23:51:55.519585195+02:00",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "code-forge:latest",
+    "size": 2019394161,
+    "modified": "2026-12-08T02:07:08.496830029+02:00",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "btc-expert:latest",
+    "size": 2019394137,
+    "modified": "2026-12-08T02:06:21.248859009+02:00",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "kraken-x9:latest",
+    "size": 2019397905,
+    "modified": "2026-12-08T02:05:18.604904173+02:00",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "dark-mega:latest",
+    "size": 2019393497,
+    "modified": "2026-12-08T01:53:13.213270459+02:00",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "marauder-coder:latest",
+    "size": 2019393484,
+    "modified": "2026-12-08T01:53:12.145271299+02:00",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "aku-v4.2:latest",
+    "size": 2019393698,
+    "modified": "2026-12-08T01:53:10.145272872+02:00",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  {
+    "name": "marauder-llm:latest",
+    "size": 2019393564,
+    "modified": "2026-12-08T01:53:09.205273611+02:00",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  }
+]

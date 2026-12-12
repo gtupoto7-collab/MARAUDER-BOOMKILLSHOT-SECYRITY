@@ -1,0 +1,16 @@
+{
+  "brain": "marauder-error:latest",
+  "agents": {
+    "code_writer": "code-forge:latest",
+    "code_reviewer": "marauder-coder:latest",
+    "api": "api-armor:latest",
+    "logs": "log-hunter:latest",
+    "network": "packet-eye:latest",
+    "linux": "linux-fortress:latest",
+    "docker": "docker-guard:latest",
+    "forensics": "forensic-trace:latest",
+    "incident_response": "ir-commander:latest",
+    "web": "web-warden:latest",
+    "general": "marauder-llm:latest"
+  }
+}

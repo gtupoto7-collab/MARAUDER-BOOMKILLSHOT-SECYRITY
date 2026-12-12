@@ -1,0 +1,672 @@
+#!/usr/bin/env python3
+
+import os
+import sys
+import json
+import threading
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+import marauder29 as m29  # noqa: E402
+
+HOST = os.environ.get("MARAUDER_UI_HOST", "127.0.0.1")
+PORT = int(os.environ.get("MARAUDER_UI_PORT", "8090"))
+RUN_LOCK = threading.Lock()
+
+DEFAULT_SUMMARIZER_AGENT = "network_tools"
+DEFAULT_REPORT_AGENT = "report_writer"
+
+CHAIN_PROFILES = {
+    "quick_audit": {
+        "label": "Quick Audit",
+        "description": "Бърза проверка на разузнаване и оценка на риска (recon -> incident_response)",
+        "sequence": ["recon", "incident_response"]
+    },
+    "code_api": {
+        "label": "Code + API",
+        "description": "Одит на код, втори code review и API сигурност (code_review -> code_reviewer -> api)",
+        "sequence": ["code_review", "code_reviewer", "api"]
+    },
+    "full_chain": {
+        "label": "Full Chain",
+        "description": "Пълна верига през основните специалисти (recon -> code_review -> api -> incident_response)",
+        "sequence": ["recon", "code_review", "api", "incident_response"]
+    }
+}
+
+HTML_PAGE = """<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARAUDER 29 — Local Command UI</title>
+  <style>
+    :root {
+      --bg: #090a0d;
+      --panel: #111319;
+      --panel-2: #171a22;
+      --border: #272c38;
+      --text: #eef1f6;
+      --muted: #98a2b3;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --ok: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #0d0f14;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .status-pill {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .profile-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .profile-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .profile-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .profile-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    select, input, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .tag {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .response-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 15px;
+      min-height: 140px;
+    }
+    details {
+      margin-top: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    pre {
+      margin: 10px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>MARAUDER 29 — AI BUS / HUMAN LANGUAGE UI</span>
+    </div>
+    <div class="status-pill" id="ollamaStatus">Checking Ollama...</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label for="modeSelect">Execution Mode</label>
+          <select id="modeSelect">
+            <option value="single">Single Specialist (Auto / Selected)</option>
+            <option value="chain" selected>Multi-Agent Chain (AI Bus -> Final Report)</option>
+          </select>
+        </div>
+        <div>
+          <label for="agentSelect">Specialist (for Single Mode)</label>
+          <select id="agentSelect">
+            <option value="">Auto Router (Super Brain)</option>
+          </select>
+        </div>
+        <div>
+          <label for="profileSelect">Chain Profile (for Chain Mode)</label>
+          <select id="profileSelect" onchange="applyProfileFromSelect()">
+            <option value="quick_audit">Quick Audit (recon -> incident_response)</option>
+            <option value="code_api">Code + API (code_review -> code_reviewer -> api)</option>
+            <option value="full_chain" selected>Full Chain (recon -> code_review -> api -> incident_response)</option>
+          </select>
+        </div>
+        <div>
+          <label for="chainInput">Chain Sequence (custom override)</label>
+          <input id="chainInput" type="text" value="recon,code_review,api,incident_response" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <div>
+          <label for="summarizerSelect">Summarizer Agent (for Chain Mode)</label>
+          <select id="summarizerSelect">
+            <option value="network_tools" selected>network_tools (default)</option>
+          </select>
+        </div>
+        <div>
+          <label for="reportSelect">Report Agent (for Chain Mode)</label>
+          <select id="reportSelect">
+            <option value="report_writer" selected>report_writer (default)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="profile-row" id="profileButtons">
+        <span class="profile-label">Бързи профили:</span>
+        <button type="button" class="profile-btn" data-profile="quick_audit" onclick="selectChainProfile('quick_audit')">Quick Audit</button>
+        <button type="button" class="profile-btn" data-profile="code_api" onclick="selectChainProfile('code_api')">Code + API</button>
+        <button type="button" class="profile-btn active" data-profile="full_chain" onclick="selectChainProfile('full_chain')">Full Chain</button>
+      </div>
+
+      <label for="taskInput">Task (на кирилица, латиница или английски — отговорът ще бъде на същия език)</label>
+      <textarea id="taskInput" placeholder="Пример: Провери уязвимостите в REST API и дай стъпки за защита / Check REST API auth and rate limiting..."></textarea>
+
+      <div class="actions">
+        <button id="sendBtn" onclick="runMission()">Изпрати задача</button>
+        <button class="secondary" onclick="fillExample('bg_cyr')">Тест: Кирилица</button>
+        <button class="secondary" onclick="fillExample('bg_lat')">Тест: Латиница (BG)</button>
+        <button class="secondary" onclick="fillExample('en')">Тест: English</button>
+        <button class="secondary" onclick="refreshStatus()">Обнови статус</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="meta-bar" id="metaBar">
+        <span class="tag">Language: auto</span>
+        <span class="tag">Profile: full_chain</span>
+        <span class="tag">Summarizer: network_tools</span>
+        <span class="tag">Report: report_writer</span>
+        <span class="tag">Specialist: —</span>
+        <span class="tag">Model: —</span>
+        <span class="tag">Verifier: —</span>
+      </div>
+      <div class="response-box" id="humanOutput">Очаква задача...</div>
+
+      <details>
+        <summary>Вътрешен AI протокол / сурови детайли (JSON)</summary>
+        <pre id="rawDetails">{}</pre>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const PROFILES = {
+      quick_audit: ["recon", "incident_response"],
+      code_api: ["code_review", "code_reviewer", "api"],
+      full_chain: ["recon", "code_review", "api", "incident_response"]
+    };
+
+    function syncProfileButtons(profileKey) {
+      document.querySelectorAll(".profile-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.profile === profileKey);
+      });
+    }
+
+    function selectChainProfile(profileKey) {
+      document.getElementById("modeSelect").value = "chain";
+      document.getElementById("profileSelect").value = profileKey;
+      if (PROFILES[profileKey]) {
+        document.getElementById("chainInput").value = PROFILES[profileKey].join(",");
+      }
+      syncProfileButtons(profileKey);
+    }
+
+    function applyProfileFromSelect() {
+      const profileKey = document.getElementById("profileSelect").value;
+      if (PROFILES[profileKey]) {
+        document.getElementById("chainInput").value = PROFILES[profileKey].join(",");
+      }
+      syncProfileButtons(profileKey);
+    }
+
+    function fillExample(kind) {
+      const box = document.getElementById("taskInput");
+      if (kind === "bg_cyr") {
+        box.value = "Направи кратък защитен преглед на уеб приложение и посочи най-важните мерки за сигурност.";
+      } else if (kind === "bg_lat") {
+        box.value = "Proveri kak da zashtitim lokalnoto API i da sledim logovete pri podozritelen trafik.";
+      } else {
+        box.value = "Review key security risks for a local Node.js/Python API and list concrete hardening steps.";
+      }
+    }
+
+    async function refreshStatus() {
+      const pill = document.getElementById("ollamaStatus");
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        if (data.online) {
+          pill.textContent = `Ollama ONLINE · ${data.installed_models.length} models · Brain: ${data.brain || "auto"}`;
+          pill.style.color = "#10b981";
+        } else {
+          pill.textContent = `Ollama OFFLINE (${data.error || "unreachable"})`;
+          pill.style.color = "#f59e0b";
+        }
+      } catch (err) {
+        pill.textContent = "Status error: " + err.message;
+        pill.style.color = "#f59e0b";
+      }
+    }
+
+    async function loadAgents() {
+      try {
+        const res = await fetch("/api/agents");
+        const data = await res.json();
+        const agentSelect = document.getElementById("agentSelect");
+        const sumSelect = document.getElementById("summarizerSelect");
+        const repSelect = document.getElementById("reportSelect");
+
+        sumSelect.innerHTML = "";
+        repSelect.innerHTML = "";
+
+        for (const role of Object.keys(data.agents || {})) {
+          const opt1 = document.createElement("option");
+          opt1.value = role;
+          opt1.textContent = `${role} (${data.agents[role].model})`;
+          agentSelect.appendChild(opt1);
+
+          const opt2 = document.createElement("option");
+          opt2.value = role;
+          opt2.textContent = `${role} (${data.agents[role].model})`;
+          if (role === "network_tools") opt2.selected = true;
+          sumSelect.appendChild(opt2);
+
+          const opt3 = document.createElement("option");
+          opt3.value = role;
+          opt3.textContent = `${role} (${data.agents[role].model})`;
+          if (role === "report_writer") opt3.selected = true;
+          repSelect.appendChild(opt3);
+        }
+      } catch (_) {}
+    }
+
+    async function runMission() {
+      const btn = document.getElementById("sendBtn");
+      const out = document.getElementById("humanOutput");
+      const raw = document.getElementById("rawDetails");
+      const meta = document.getElementById("metaBar");
+
+      const mode = document.getElementById("modeSelect").value;
+      const agent = document.getElementById("agentSelect").value.trim() || null;
+      const profile = document.getElementById("profileSelect").value || "full_chain";
+      const chainRaw = document.getElementById("chainInput").value.trim();
+      const summarizerAgent = document.getElementById("summarizerSelect").value.trim() || "network_tools";
+      const reportAgent = document.getElementById("reportSelect").value.trim() || "report_writer";
+      const task = document.getElementById("taskInput").value.trim();
+
+      if (!task) {
+        out.textContent = "Въведи задача преди изпращане.";
+        return;
+      }
+
+      btn.disabled = true;
+      out.textContent = mode === "chain"
+        ? `Изпълнява се верига (${profile}) през вътрешния AI протокол...`
+        : "Агентът обработва задачата през вътрешния AI протокол и форматира отговора...";
+
+      try {
+        const endpoint = mode === "chain" ? "/api/chain" : "/api/task";
+        const parsedSeq = chainRaw
+          ? chainRaw.split(",").map(s => s.trim()).filter(Boolean)
+          : null;
+
+        const payload = mode === "chain"
+          ? {
+              task,
+              profile,
+              sequence: parsedSeq,
+              summarizer_agent: summarizerAgent,
+              report_agent: reportAgent
+            }
+          : { task, agent };
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!res.ok || data.success === false) {
+          out.textContent = "Грешка: " + (data.error || "Unknown error");
+          raw.textContent = JSON.stringify(data, null, 2);
+          return;
+        }
+
+        const displayText = data.human_response || data.human_answer || data.final_report || data.answer || "";
+        out.textContent = displayText;
+
+        const specLabel = data.specialist || (Array.isArray(data.sequence) ? data.sequence.join(" -> ") : "chain");
+        const modelLabel = data.model || data.report_model || "—";
+        const verLabel = (data.verification || "").split("\n")[0] || "—";
+        const profLabel = data.profile || (mode === "chain" ? profile : "single");
+        const sumLabel = data.summarizer_agent || summarizerAgent;
+        const repLabel = data.report_agent || reportAgent;
+
+        meta.innerHTML = `
+          <span class="tag">Language: ${data.language || "auto"}</span>
+          <span class="tag">Profile: ${profLabel}</span>
+          <span class="tag">Summarizer: ${sumLabel}</span>
+          <span class="tag">Report: ${repLabel}</span>
+          <span class="tag">Specialist: ${specLabel}</span>
+          <span class="tag">Model: ${modelLabel}</span>
+          <span class="tag">Verifier: ${verLabel}</span>
+        `;
+        raw.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Мрежова/сървърна грешка: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    refreshStatus();
+    loadAgents();
+  </script>
+</body>
+</html>
+"""
+
+def resolve_chain_sequence(data):
+    profile = str(data.get("profile") or "").strip().lower()
+    explicit_seq = data.get("sequence")
+
+    if isinstance(explicit_seq, str):
+        parsed_seq = [s.strip() for s in explicit_seq.split(",") if s.strip()]
+    elif isinstance(explicit_seq, list):
+        parsed_seq = [str(s).strip() for s in explicit_seq if str(s).strip()]
+    else:
+        parsed_seq = None
+
+    if profile and profile in CHAIN_PROFILES:
+        default_profile_seq = list(CHAIN_PROFILES[profile]["sequence"])
+        if parsed_seq and parsed_seq != list(CHAIN_PROFILES["full_chain"]["sequence"]):
+            return profile, parsed_seq
+        return profile, default_profile_seq
+
+    if parsed_seq:
+        return (profile or "custom"), parsed_seq
+
+    return "full_chain", list(CHAIN_PROFILES["full_chain"]["sequence"])
+
+def resolve_chain_agents(data):
+    summarizer_agent = str(data.get("summarizer_agent") or DEFAULT_SUMMARIZER_AGENT).strip()
+    report_agent = str(data.get("report_agent") or DEFAULT_REPORT_AGENT).strip()
+
+    if summarizer_agent not in m29.AGENTS:
+        raise ValueError(f"Unknown summarizer_agent: {summarizer_agent}")
+    if report_agent not in m29.AGENTS:
+        raise ValueError(f"Unknown report_agent: {report_agent}")
+
+    return summarizer_agent, report_agent
+
+class MarauderHandler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        return
+
+    def _send_json(self, code, payload):
+        body = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _send_html(self, html):
+        body = html.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json(self):
+        length = int(self.headers.get("Content-Length", "0") or "0")
+        if length > 2 * 1024 * 1024:
+            raise ValueError("Payload too large")
+        raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+        return json.loads(raw) if raw.strip() else {}
+
+    def do_GET(self):
+        path_only = self.path.split("?", 1)[0]
+        if path_only in ("/", "/index.html"):
+            return self._send_html(HTML_PAGE)
+
+        if path_only == "/api/agents":
+            return self._send_json(200, {
+                "success": True,
+                "count": len(m29.AGENTS),
+                "agents": m29.AGENTS,
+                "chain_profiles": CHAIN_PROFILES,
+                "default_summarizer_agent": DEFAULT_SUMMARIZER_AGENT,
+                "default_report_agent": DEFAULT_REPORT_AGENT
+            })
+
+        if path_only == "/api/status":
+            try:
+                installed = m29.available_models()
+                brain, _, reviewer, _ = m29.resolve_brain_and_reviewer(installed)
+                return self._send_json(200, {
+                    "success": True,
+                    "online": True,
+                    "installed_models": installed,
+                    "brain": brain,
+                    "reviewer": reviewer,
+                    "specialists_count": len(m29.AGENTS),
+                    "chain_profiles": list(CHAIN_PROFILES.keys())
+                })
+            except Exception as err:
+                return self._send_json(200, {
+                    "success": True,
+                    "online": False,
+                    "error": str(err),
+                    "installed_models": [],
+                    "specialists_count": len(m29.AGENTS),
+                    "chain_profiles": list(CHAIN_PROFILES.keys())
+                })
+
+        return self._send_json(404, {"success": False, "error": "Not found"})
+
+    def do_POST(self):
+        path_only = self.path.split("?", 1)[0]
+        try:
+            data = self._read_json()
+        except Exception as err:
+            return self._send_json(400, {"success": False, "error": f"Invalid JSON: {err}"})
+
+        if path_only == "/api/task":
+            task = str(data.get("task") or data.get("message") or "").strip()
+            forced_agent = data.get("agent") or None
+            if not task:
+                return self._send_json(400, {"success": False, "error": "Missing 'task' or 'message'"})
+
+            with RUN_LOCK:
+                try:
+                    result = m29.mission(task, forced_agent=forced_agent)
+                    return self._send_json(200, {"success": True, **result})
+                except Exception as err:
+                    return self._send_json(500, {"success": False, "error": str(err)})
+
+        if path_only == "/api/chain":
+            task = str(data.get("task") or data.get("message") or "").strip()
+            if not task:
+                return self._send_json(400, {"success": False, "error": "Missing 'task' or 'message'"})
+
+            try:
+                summarizer_agent, report_agent = resolve_chain_agents(data)
+            except ValueError as err:
+                return self._send_json(400, {"success": False, "error": str(err)})
+
+            profile_name, sequence = resolve_chain_sequence(data)
+            for role in sequence:
+                if role not in m29.AGENTS:
+                    return self._send_json(400, {"success": False, "error": f"Unknown specialist in sequence: {role}"})
+
+            with RUN_LOCK:
+                try:
+                    result = m29.chain_mission(
+                        task,
+                        agents_sequence=sequence,
+                        summarizer_agent=summarizer_agent,
+                        report_agent=report_agent
+                    )
+                    return self._send_json(200, {
+                        "success": True,
+                        "profile": profile_name,
+                        "summarizer_agent": summarizer_agent,
+                        "report_agent": report_agent,
+                        **result
+                    })
+                except Exception as err:
+                    return self._send_json(500, {"success": False, "error": str(err)})
+
+        return self._send_json(404, {"success": False, "error": "Not found"})
+
+def main():
+    server = ThreadingHTTPServer((HOST, PORT), MarauderHandler)
+    print(f"[MARAUDER WEB UI] Listening on http://{HOST}:{PORT}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\n[MARAUDER WEB UI] Stopping...")
+    finally:
+        server.server_close()
+
+if __name__ == "__main__":
+    main()

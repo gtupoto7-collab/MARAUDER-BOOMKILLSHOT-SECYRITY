@@ -1,0 +1,8 @@
+{
+  "brain": "marauder-error:latest",
+  "keep_alive": "2m",
+  "num_ctx": 2048,
+  "max_repairs": 3,
+  "max_agents_per_mission": 5,
+  "ollama_url": "http://127.0.0.1:11434"
+}
